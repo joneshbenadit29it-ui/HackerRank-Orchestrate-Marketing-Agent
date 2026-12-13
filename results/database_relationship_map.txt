@@ -1,0 +1,91 @@
+STEP 11 - DATABASE RELATIONSHIP VERIFICATION
+============================================================
+Status: completed
+Marketing requests: 500
+
+DATABASE ROW COUNTS
+case_scopes: 1239
+delivery_report: 2155
+ads: 221
+ad_limits: 792
+outcome_reports: 4571
+secondary_reports: 2193
+ab_tests: 210
+video_segment_metrics: 594
+
+VERIFIED ID RELATIONSHIPS
+
+marketing_requests.case_id -> case_scopes.case_id
+  Matched unique IDs: 500
+  Left unmatched: 0
+  Right unmatched: 37
+  Left-side match: 100.0%
+
+marketing_requests.campaign_id -> ads.campaign_id
+  Matched unique IDs: 30
+  Left unmatched: 0
+  Right unmatched: 0
+  Left-side match: 100.0%
+
+case_scopes.scope_id -> delivery_report.scope_id
+  Matched unique IDs: 1236
+  Left unmatched: 3
+  Right unmatched: 0
+  Left-side match: 99.76%
+
+ads.ad_id -> delivery_report.ad_id
+  Matched unique IDs: 221
+  Left unmatched: 0
+  Right unmatched: 0
+  Left-side match: 100.0%
+
+case_scopes.scope_id -> ad_limits.scope_id
+  Matched unique IDs: 324
+  Left unmatched: 915
+  Right unmatched: 0
+  Left-side match: 26.15%
+
+ads.ad_id -> ad_limits.ad_id
+  Matched unique IDs: 94
+  Left unmatched: 127
+  Right unmatched: 0
+  Left-side match: 42.53%
+
+delivery_report.delivery_id -> outcome_reports.delivery_id
+  Matched unique IDs: 2155
+  Left unmatched: 0
+  Right unmatched: 0
+  Left-side match: 100.0%
+
+delivery_report.delivery_id -> secondary_reports.delivery_id
+  Matched unique IDs: 2096
+  Left unmatched: 59
+  Right unmatched: 0
+  Left-side match: 97.26%
+
+delivery_report.delivery_id -> ab_tests.delivery_id
+  Matched unique IDs: 210
+  Left unmatched: 1945
+  Right unmatched: 0
+  Left-side match: 9.74%
+
+delivery_report.delivery_id -> video_segment_metrics.delivery_id
+  Matched unique IDs: 270
+  Left unmatched: 1885
+  Right unmatched: 0
+  Left-side match: 12.53%
+
+REQUEST -> SCOPE -> DELIVERY -> CAMPAIGN CHECK
+Requests with matching scope: 500/500
+Requests with matching delivery: 500/500
+Requests with campaign-consistent delivery: 500/500
+
+SCOPE/AD LIMIT PAIR CHECK
+Delivery pairs: 2145
+Pairs also found in ad_limits: 424
+
+IMPORTANT: A missing match is not automatically an error.
+Some records may be outside the relevant reporting period or scope.
+Review the IDs and reporting dates before using evidence.
+
+JSON report: C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\results\database_relationship_map.json

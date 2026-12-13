@@ -1,0 +1,545 @@
+===========================================================================
+STEP 28 - OBJECTIVE AND SUCCESS EVENT PATTERN AUDIT
+===========================================================================
+Total cases: 500
+
+OBJECTIVE COUNTS
+cost_per_outcome: 418
+net_value: 52
+max_confirmed_outcomes: 30
+
+SUCCESS EVENT COUNTS
+net_fulfilled_featured_apple_unit: 20
+retained_eligible_playset_order: 20
+retained_eligible_coastal_collection_order: 20
+fulfilled_featured_multipack_order: 18
+verified_eligible_in_store_purchase: 18
+first_paid_delivered_eligible_app_order: 18
+first_completed_assigned_test_mode_checkout: 18
+fulfilled_first_app_order_from_new_install: 16
+confirmed_eligible_gift_claim: 16
+retained_eligible_fold8_switcher_order: 16
+first_confirmed_two_channel_cross_post: 16
+attended_qualified_token_spend_demo: 16
+confirmed_eligible_kit_request: 16
+unique_confirmed_ai_factory_guide_download: 16
+four_distinct_lines_active_and_ports_complete: 16
+verified_first_sandbox_campaign_published: 16
+fulfilled_paid_featured_tiramisu_drink_order: 16
+eligible_attributed_first_app_open: 16
+first_submitted_review_of_passing_agent_change: 16
+retained_eligible_air_monarch_iv_order: 16
+retained_eligible_soundgear_clips_order: 16
+retained_order_with_featured_creme_bar: 16
+attended_eligible_kangoo_e_tech_test_drive: 16
+first_fulfilled_attributed_app_order: 16
+retained_eligible_stack_case_order: 16
+first_completed_eligible_trade_in_estimate: 16
+first_verified_assigned_workflow_after_install: 16
+fulfilled_eligible_first_grocery_order: 16
+verified_first_published_working_project: 16
+unique_confirmed_intended_guide_download: 16
+
+OBJECTIVE + SUCCESS EVENT COMBINATIONS
+net_value | retained_eligible_playset_order: 20
+net_value | retained_eligible_coastal_collection_order: 20
+cost_per_outcome | fulfilled_featured_multipack_order: 18
+cost_per_outcome | verified_eligible_in_store_purchase: 18
+cost_per_outcome | first_paid_delivered_eligible_app_order: 18
+cost_per_outcome | first_completed_assigned_test_mode_checkout: 18
+max_confirmed_outcomes | net_fulfilled_featured_apple_unit: 18
+cost_per_outcome | fulfilled_first_app_order_from_new_install: 16
+cost_per_outcome | confirmed_eligible_gift_claim: 16
+cost_per_outcome | first_confirmed_two_channel_cross_post: 16
+cost_per_outcome | attended_qualified_token_spend_demo: 16
+cost_per_outcome | confirmed_eligible_kit_request: 16
+cost_per_outcome | unique_confirmed_ai_factory_guide_download: 16
+cost_per_outcome | eligible_attributed_first_app_open: 16
+cost_per_outcome | first_submitted_review_of_passing_agent_change: 16
+cost_per_outcome | retained_eligible_soundgear_clips_order: 16
+cost_per_outcome | first_completed_eligible_trade_in_estimate: 16
+cost_per_outcome | first_verified_assigned_workflow_after_install: 16
+cost_per_outcome | verified_first_published_working_project: 16
+cost_per_outcome | unique_confirmed_intended_guide_download: 16
+cost_per_outcome | retained_eligible_fold8_switcher_order: 14
+cost_per_outcome | four_distinct_lines_active_and_ports_complete: 14
+cost_per_outcome | verified_first_sandbox_campaign_published: 14
+cost_per_outcome | retained_eligible_air_monarch_iv_order: 14
+cost_per_outcome | retained_order_with_featured_creme_bar: 14
+cost_per_outcome | attended_eligible_kangoo_e_tech_test_drive: 14
+cost_per_outcome | retained_eligible_stack_case_order: 14
+cost_per_outcome | fulfilled_paid_featured_tiramisu_drink_order: 14
+cost_per_outcome | fulfilled_eligible_first_grocery_order: 14
+cost_per_outcome | first_fulfilled_attributed_app_order: 12
+max_confirmed_outcomes | first_fulfilled_attributed_app_order: 4
+net_value | net_fulfilled_featured_apple_unit: 2
+max_confirmed_outcomes | retained_eligible_fold8_switcher_order: 2
+net_value | fulfilled_paid_featured_tiramisu_drink_order: 2
+max_confirmed_outcomes | four_distinct_lines_active_and_ports_complete: 2
+net_value | retained_eligible_air_monarch_iv_order: 2
+max_confirmed_outcomes | attended_eligible_kangoo_e_tech_test_drive: 2
+net_value | retained_eligible_stack_case_order: 2
+max_confirmed_outcomes | verified_first_sandbox_campaign_published: 2
+net_value | retained_order_with_featured_creme_bar: 2
+net_value | fulfilled_eligible_first_grocery_order: 2
+
+SECONDARY METRIC COUNTS
+seven_day_uninstall_rate: 32
+failed_guide_delivery_rate: 30
+late_gift_fulfillment_rate: 20
+late_gift_delivery_rate: 20
+coastal_collection_return_rate: 20
+stock_related_cancellation_rate: 18
+invalid_campaign_code_rate: 18
+first_order_delivery_failure_rate: 18
+eligible_fold8_return_rate: 16
+two_channel_publication_failure_rate: 16
+kit_eligibility_rejection_rate: 16
+number_transfer_failure_rate: 16
+first_sandbox_publish_failure_rate: 16
+paid_pickup_cancellation_rate: 16
+install_eligibility_rejection_rate: 16
+first_exercise_test_failure_rate: 16
+eligible_air_monarch_iv_return_rate: 16
+eligible_soundgear_clips_return_rate: 16
+featured_bar_substitution_rate: 16
+live_mode_misrouting_rate: 16
+dealer_no_show_rate: 16
+eligible_case_return_rate: 16
+invalid_estimate_rate: 16
+substitution_rate: 16
+post_publish_verification_failure_rate: 16
+rejected_eligible_area_claim_rate: 14
+qualified_demo_no_show_rate: 14
+workflow_verification_failure_rate: 14
+approved_poster_share_of_qr_entries: 2
+correct_practice_org_share_of_workflow_starts: 2
+target_company_share_of_booked_demos: 2
+intended_audience_share_of_delivered_guides: 2
+first_attempt_assigned_test_link_share: 2
+
+PRIMARY EVENT REPORT STAGES
+
+attended_eligible_kangoo_e_tech_test_drive
+  outcome: 48
+
+attended_qualified_token_spend_demo
+  outcome: 50
+
+confirmed_eligible_gift_claim
+  outcome: 56
+
+confirmed_eligible_kit_request
+  outcome: 60
+
+eligible_attributed_first_app_open
+  outcome: 47
+
+first_completed_assigned_test_mode_checkout
+  outcome: 58
+
+first_completed_eligible_trade_in_estimate
+  outcome: 55
+
+first_confirmed_two_channel_cross_post
+  outcome: 54
+
+first_fulfilled_attributed_app_order
+  outcome: 58
+
+first_paid_delivered_eligible_app_order
+  outcome: 61
+
+first_submitted_review_of_passing_agent_change
+  outcome: 55
+
+first_verified_assigned_workflow_after_install
+  outcome: 58
+
+four_distinct_lines_active_and_ports_complete
+  outcome: 60
+
+fulfilled_eligible_first_grocery_order
+  outcome: 58
+
+fulfilled_featured_multipack_order
+  outcome: 57
+
+fulfilled_first_app_order_from_new_install
+  outcome: 45
+
+fulfilled_paid_featured_tiramisu_drink_order
+  outcome: 56
+
+net_fulfilled_featured_apple_unit
+  outcome: 62
+
+retained_eligible_air_monarch_iv_order
+  outcome: 53
+
+retained_eligible_coastal_collection_order
+  outcome: 62
+
+retained_eligible_fold8_switcher_order
+  outcome: 52
+
+retained_eligible_playset_order
+  outcome: 62
+
+retained_eligible_soundgear_clips_order
+  outcome: 55
+
+retained_eligible_stack_case_order
+  outcome: 46
+
+retained_order_with_featured_creme_bar
+  outcome: 56
+
+unique_confirmed_ai_factory_guide_download
+  outcome: 51
+
+unique_confirmed_intended_guide_download
+  outcome: 52
+
+verified_eligible_in_store_purchase
+  outcome: 58
+
+verified_first_published_working_project
+  outcome: 58
+
+verified_first_sandbox_campaign_published
+  outcome: 54
+
+PRIMARY EVENT MEASUREMENT DEFINITIONS
+
+attended_eligible_kangoo_e_tech_test_drive
+  [41] NOT PROVIDED
+  [3] One eligible business attended its booked test drive in the featured trim.
+  [2] Qualification review still open for this cohort.
+  [1] Final unique qualifying outcomes after reconciliation.
+  [1] Signed review replacing the cumulative snapshot. Exclusions include wrong trim, duplicate business, or no attendance at a rescheduled slot.
+
+attended_qualified_token_spend_demo
+  [46] NOT PROVIDED
+  [2] Qualification review still open for this cohort.
+  [1] Final unique qualifying outcomes after reconciliation.
+  [1] Signed review replacing the cumulative snapshot. Exclusions include duplicate company, unsupported provider, or demo no-show.
+
+confirmed_eligible_gift_claim
+  [52] NOT PROVIDED
+  [2] Qualification review still open for this cohort.
+  [1] Signed review replacing the cumulative snapshot. Exclusions include duplicate claim ID or a claim submitted after the local cutoff.
+  [1] Final unique qualifying outcomes after reconciliation.
+
+confirmed_eligible_kit_request
+  [46] NOT PROVIDED
+  [4] Signed seven-day reconciliation. One eligible kit request per household. Complete New York City cohort.
+  [4] Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qualifying outcome rule.
+  [2] Operational dashboard export. Rolling 14-day request submissions at refresh time. Includes repeated household submissions and pending model checks.
+  [2] Qualification review still open for this cohort.
+  [1] Signed seven-day reconciliation. One eligible kit request per household. Complete New York City cohort. Signed review replacing the cumulative snapshot. Exclusions include request rejected for unsupported dresser model or duplicate household.
+  [1] Final unique qualifying outcomes after reconciliation.
+
+eligible_attributed_first_app_open
+  [44] NOT PROVIDED
+  [2] Qualification review still open for this cohort.
+  [1] Final unique qualifying outcomes after reconciliation.
+
+first_completed_assigned_test_mode_checkout
+  [50] NOT PROVIDED
+  [4] Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qualifying outcome rule.
+  [2] Qualification review still open for this cohort.
+  [1] Signed review replacing the cumulative snapshot. Exclusions include live-mode event, wrong assigned link, or retry counted twice.
+  [1] Final unique qualifying outcomes after reconciliation.
+
+first_completed_eligible_trade_in_estimate
+  [48] NOT PROVIDED
+  [4] Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qualifying outcome rule.
+  [2] Qualification review still open for this cohort.
+  [1] Final unique qualifying outcomes after reconciliation.
+
+first_confirmed_two_channel_cross_post
+  [50] NOT PROVIDED
+  [2] Qualification review still open for this cohort.
+  [1] Final unique qualifying outcomes after reconciliation.
+  [1] Signed review replacing the cumulative snapshot. Exclusions include one channel never confirms, or repeated runs by the same workspace.
+
+first_fulfilled_attributed_app_order
+  [50] NOT PROVIDED
+  [4] Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qualifying outcome rule.
+  [2] Qualification review still open for this cohort.
+  [1] Final unique qualifying outcomes after reconciliation.
+  [1] Signed review replacing the cumulative snapshot. Exclusions include existing install, repeat customer, or refunded first order.
+
+first_paid_delivered_eligible_app_order
+  [54] NOT PROVIDED
+  [4] Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qualifying outcome rule.
+  [2] Qualification review still open for this cohort.
+  [1] Final unique qualifying outcomes after reconciliation.
+
+first_submitted_review_of_passing_agent_change
+  [48] NOT PROVIDED
+  [4] Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qualifying outcome rule.
+  [2] Qualification review still open for this cohort.
+  [1] Final unique qualifying outcomes after reconciliation.
+
+first_verified_assigned_workflow_after_install
+  [50] NOT PROVIDED
+  [4] Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qualifying outcome rule.
+  [2] Qualification review still open for this cohort.
+  [1] Signed review replacing the cumulative snapshot. Exclusions include wrong assigned workflow, failed verification, or duplicate maintainer.
+  [1] Final unique qualifying outcomes after reconciliation.
+
+four_distinct_lines_active_and_ports_complete
+  [52] NOT PROVIDED
+  [4] Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qualifying outcome rule.
+  [2] Qualification review still open for this cohort.
+  [1] Signed review replacing the cumulative snapshot. Exclusions include duplicate line event, incomplete port, or fewer than four distinct active lines.
+  [1] Final unique qualifying outcomes after reconciliation.
+
+fulfilled_eligible_first_grocery_order
+  [50] NOT PROVIDED
+  [4] Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qualifying outcome rule.
+  [2] Qualification review still open for this cohort.
+  [1] Final unique qualifying outcomes after reconciliation.
+  [1] Signed review replacing the cumulative snapshot. Exclusions include repeat grocery customer, unserviceable ZIP, or unfulfilled first order.
+
+fulfilled_featured_multipack_order
+  [54] NOT PROVIDED
+  [2] Qualification review still open for this cohort.
+  [1] Final unique qualifying outcomes after reconciliation.
+
+fulfilled_first_app_order_from_new_install
+  [42] NOT PROVIDED
+  [2] Qualification review still open for this cohort.
+  [1] Final unique qualifying outcomes after reconciliation.
+
+fulfilled_paid_featured_tiramisu_drink_order
+  [51] NOT PROVIDED
+  [2] Qualification review still open for this cohort.
+  [1] Signed review replacing the cumulative snapshot. Exclusions include duplicate order, canceled pickup, or featured drink swapped out.
+  [1] Final unique qualifying outcomes after reconciliation.
+  [1] Counts paid orders with a fulfilled pickup record. Cancelled pickups were never credited here. The cancellation review covers the full paid pickup cohort.
+
+net_fulfilled_featured_apple_unit
+  [58] NOT PROVIDED
+  [2] Qualification review still open for this cohort.
+  [1] Signed review replacing the cumulative snapshot. Exclusions include line returned, SKU excluded, or pickup missed its promise.
+  [1] Final unique qualifying outcomes after reconciliation.
+
+retained_eligible_air_monarch_iv_order
+  [44] NOT PROVIDED
+  [4] Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qualifying outcome rule.
+  [2] Qualification review still open for this cohort.
+  [1] Final unique qualifying outcomes after reconciliation.
+  [1] Signed review replacing the cumulative snapshot. Exclusions include wrong SKU, returned pair, or unavailable size.
+  [1] Signed return reconciliation. Seven of the 90 originally credited orders were returned and removed from the retained-order total.
+
+retained_eligible_coastal_collection_order
+  [58] NOT PROVIDED
+  [2] Qualification review still open for this cohort.
+  [1] Signed review replacing the cumulative snapshot. Exclusions include item returned, unfulfilled, or order tied to a different SKU.
+  [1] Final unique qualifying outcomes after reconciliation.
+
+retained_eligible_fold8_switcher_order
+  [44] NOT PROVIDED
+  [4] Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qualifying outcome rule.
+  [2] Qualification review still open for this cohort.
+  [1] Final unique qualifying outcomes after reconciliation.
+  [1] Signed review replacing the cumulative snapshot. Exclusions include existing Samsung household, wrong featured device, or later return.
+
+retained_eligible_playset_order
+  [58] NOT PROVIDED
+  [2] Qualification review still open for this cohort.
+  [1] Final unique qualifying outcomes after reconciliation.
+  [1] Signed review replacing the cumulative snapshot. Exclusions include playset returned or wrong SKU fulfilled.
+
+retained_eligible_soundgear_clips_order
+  [48] NOT PROVIDED
+  [4] Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qualifying outcome rule.
+  [2] Qualification review still open for this cohort.
+  [1] Final unique qualifying outcomes after reconciliation.
+
+retained_eligible_stack_case_order
+  [42] NOT PROVIDED
+  [2] Qualification review still open for this cohort.
+  [1] Signed review replacing the cumulative snapshot. Exclusions include incompatible device, canceled order, or returned case.
+  [1] Final unique qualifying outcomes after reconciliation.
+
+retained_order_with_featured_creme_bar
+  [48] NOT PROVIDED
+  [4] Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qualifying outcome rule.
+  [2] Qualification review still open for this cohort.
+  [1] Final unique qualifying outcomes after reconciliation.
+  [1] Signed review replacing the cumulative snapshot. Exclusions include substitution removes the last featured bar, or eligible item is returned.
+
+unique_confirmed_ai_factory_guide_download
+  [48] NOT PROVIDED
+  [2] Qualification review still open for this cohort.
+  [1] Final unique qualifying outcomes after reconciliation.
+
+unique_confirmed_intended_guide_download
+  [41] NOT PROVIDED
+  [4] Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qualifying outcome rule.
+  [3] First successfully delivered intended PDF per eligible person within 48 hours of the assigned ad click.
+  [2] Qualification review still open for this cohort.
+  [1] Final unique qualifying outcomes after reconciliation.
+  [1] Signed review replacing the cumulative snapshot. Exclusions include wrong PDF edition, failed delivery, or repeat download.
+
+verified_eligible_in_store_purchase
+  [54] NOT PROVIDED
+  [2] Qualification review still open for this cohort.
+  [1] Final unique qualifying outcomes after reconciliation.
+  [1] Signed review replacing the cumulative snapshot. Exclusions include repeat campaign code, wrong parlour, or missing eligible receipt.
+
+verified_first_published_working_project
+  [50] NOT PROVIDED
+  [4] Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qualifying outcome rule.
+  [2] Qualification review still open for this cohort.
+  [1] Final unique qualifying outcomes after reconciliation.
+  [1] Signed review replacing the cumulative snapshot. Exclusions include draft with no URL, duplicate project, or failed required workflow.
+
+verified_first_sandbox_campaign_published
+  [48] NOT PROVIDED
+  [2] First verified campaign publication per eligible marketer. Migration reconciliation pending.
+  [2] Qualification review still open for this cohort.
+  [1] Final unique qualifying outcomes after reconciliation.
+  [1] Signed review replacing the cumulative snapshot. Exclusions include existing advertiser, repeat org, or no verified sandbox publish.
+
+PRIMARY EVENT VALUE AVAILABILITY
+
+attended_eligible_kangoo_e_tech_test_drive
+  numeric: 46
+  missing_value: 2
+
+attended_qualified_token_spend_demo
+  numeric: 48
+  missing_value: 2
+
+confirmed_eligible_gift_claim
+  numeric: 54
+  missing_value: 2
+
+confirmed_eligible_kit_request
+  numeric: 58
+  missing_value: 2
+
+eligible_attributed_first_app_open
+  numeric: 45
+  missing_value: 2
+
+first_completed_assigned_test_mode_checkout
+  numeric: 56
+  missing_value: 2
+
+first_completed_eligible_trade_in_estimate
+  numeric: 53
+  missing_value: 2
+
+first_confirmed_two_channel_cross_post
+  numeric: 52
+  missing_value: 2
+
+first_fulfilled_attributed_app_order
+  numeric: 56
+  missing_value: 2
+
+first_paid_delivered_eligible_app_order
+  numeric: 59
+  missing_value: 2
+
+first_submitted_review_of_passing_agent_change
+  numeric: 53
+  missing_value: 2
+
+first_verified_assigned_workflow_after_install
+  numeric: 56
+  missing_value: 2
+
+four_distinct_lines_active_and_ports_complete
+  numeric: 58
+  missing_value: 2
+
+fulfilled_eligible_first_grocery_order
+  numeric: 56
+  missing_value: 2
+
+fulfilled_featured_multipack_order
+  numeric: 55
+  missing_value: 2
+
+fulfilled_first_app_order_from_new_install
+  numeric: 43
+  missing_value: 2
+
+fulfilled_paid_featured_tiramisu_drink_order
+  numeric: 54
+  missing_value: 2
+
+net_fulfilled_featured_apple_unit
+  numeric: 60
+  missing_value: 2
+
+retained_eligible_air_monarch_iv_order
+  numeric: 51
+  missing_value: 2
+
+retained_eligible_coastal_collection_order
+  numeric: 60
+  missing_value: 2
+
+retained_eligible_fold8_switcher_order
+  numeric: 50
+  missing_value: 2
+
+retained_eligible_playset_order
+  numeric: 60
+  missing_value: 2
+
+retained_eligible_soundgear_clips_order
+  numeric: 53
+  missing_value: 2
+
+retained_eligible_stack_case_order
+  numeric: 44
+  missing_value: 2
+
+retained_order_with_featured_creme_bar
+  numeric: 54
+  missing_value: 2
+
+unique_confirmed_ai_factory_guide_download
+  numeric: 49
+  missing_value: 2
+
+unique_confirmed_intended_guide_download
+  numeric: 50
+  missing_value: 2
+
+verified_eligible_in_store_purchase
+  numeric: 56
+  missing_value: 2
+
+verified_first_published_working_project
+  numeric: 56
+  missing_value: 2
+
+verified_first_sandbox_campaign_published
+  numeric: 50
+  missing_value: 4
+
+MISSING PRIMARY EVIDENCE CHECKS
+Cases with no matching success event: 0
+Cases with no outcome-stage report: 0
+Cases with outcome reports but no numeric value: 0
+
+CASE IDS WITH MISSING PRIMARY EVENTS
+None
+
+CASE IDS WITH NO OUTCOME-STAGE REPORT
+None
+
+CASE IDS WITH NO NUMERIC PRIMARY VALUE
+None
+
+STEP 28 INSPECTION COMPLETE

@@ -1,0 +1,561 @@
+﻿
+from __future__ import annotations
+
+import argparse
+import json
+import sqlite3
+from pathlib import Path
+from typing import Any
+
+import pandas as pd
+
+
+# ============================================================
+# PATHS AND DATABASES
+# ============================================================
+
+ROOT = Path(__file__).resolve().parent.parent
+DATASET = ROOT / "dataset"
+RESULTS = ROOT / "results"
+
+REQUESTS_FILE = DATASET / "marketing_requests.csv"
+OUTPUT_FILE = RESULTS / "evidence_retrieval_sample.json"
+
+DATABASES = {
+    "scopes": ("case_scopes.sqlite", "case_scopes"),
+    "ads": ("ads.sqlite", "ads"),
+    "limits": ("ad_limits.sqlite", "ad_limits"),
+    "delivery": ("delivery_report.sqlite", "delivery_report"),
+    "outcomes": ("outcome_reports.sqlite", "outcome_reports"),
+    "secondary": ("secondary_reports.sqlite", "secondary_reports"),
+    "ab_tests": ("ab_tests.sqlite", "ab_tests"),
+    "video": ("video_segment_metrics.sqlite", "video_segment_metrics"),
+}
+
+
+# ============================================================
+# DATA HELPERS
+# ============================================================
+
+def safe_value(value: Any) -> Any:
+    if value is None:
+        return None
+
+    try:
+        if pd.isna(value):
+            return None
+    except (TypeError, ValueError):
+        pass
+
+    if hasattr(value, "item"):
+        try:
+            value = value.item()
+        except (ValueError, AttributeError):
+            pass
+
+    if isinstance(value, (str, int, float, bool)):
+        return value
+
+    return str(value)
+
+
+def dataframe_records(df: pd.DataFrame) -> list[dict]:
+    return [
+        {str(k): safe_value(v) for k, v in row.items()}
+        for row in df.to_dict(orient="records")
+    ]
+
+
+def read_database_tables() -> dict[str, pd.DataFrame]:
+    tables = {}
+
+    for key, (filename, table_name) in DATABASES.items():
+        path = DATASET / filename
+
+        if not path.exists():
+            raise FileNotFoundError(f"Missing database: {path}")
+
+        with sqlite3.connect(str(path)) as connection:
+            tables[key] = pd.read_sql_query(
+                f'SELECT * FROM "{table_name}"',
+                connection
+            )
+
+    return tables
+
+
+def load_requests() -> pd.DataFrame:
+    if not REQUESTS_FILE.exists():
+        raise FileNotFoundError(REQUESTS_FILE)
+
+    return pd.read_csv(REQUESTS_FILE)
+
+
+def date_series(df: pd.DataFrame, column: str) -> pd.Series:
+    return pd.to_datetime(df[column], errors="coerce").dt.normalize()
+
+
+# ============================================================
+# DATE-AWARE FILTERS
+# ============================================================
+
+def filter_available_by_report_date(
+    df: pd.DataFrame,
+    as_of: pd.Timestamp,
+    date_column: str
+) -> tuple[pd.DataFrame, int]:
+    """
+    Keep only records with a known report date on or before as_of.
+    Undated records are excluded from decision evidence.
+    """
+
+    if date_column not in df.columns:
+        return df.iloc[0:0].copy(), len(df)
+
+    dates = date_series(df, date_column)
+
+    valid = dates.notna() & (dates <= as_of)
+
+    return df.loc[valid].copy(), int((~valid).sum())
+
+
+def add_settlement_status(
+    df: pd.DataFrame,
+    as_of: pd.Timestamp
+) -> pd.DataFrame:
+    """
+    Preserve reports known by as_of.
+    Classify settlement independently from report publication.
+    """
+
+    result = df.copy()
+
+    if "settles_on" not in result.columns:
+        result["evidence_status"] = "settlement_date_unavailable"
+        return result
+
+    settlement_dates = date_series(result, "settles_on")
+
+    result["evidence_status"] = "settlement_date_unavailable"
+
+    result.loc[
+        settlement_dates.notna() & (settlement_dates <= as_of),
+        "evidence_status"
+    ] = "confirmed"
+
+    result.loc[
+        settlement_dates.notna() & (settlement_dates > as_of),
+        "evidence_status"
+    ] = "pending"
+
+    return result
+
+
+# ============================================================
+# CASE EVIDENCE RETRIEVAL
+# ============================================================
+
+def retrieve_case(request: dict, tables: dict) -> dict:
+    case_id = str(request["case_id"])
+    campaign_id = str(request["campaign_id"])
+
+    as_of = pd.to_datetime(
+        request["as_of"],
+        errors="raise"
+    ).normalize()
+
+    # 1. Case scopes.
+    scopes = tables["scopes"]
+
+    case_scopes = scopes[
+        scopes["case_id"].astype(str) == case_id
+    ].copy()
+
+    scope_ids = set(
+        case_scopes["scope_id"].dropna().astype(str)
+    )
+
+    # 2. Campaign ads.
+    ads = tables["ads"]
+
+    campaign_ads = ads[
+        ads["campaign_id"].astype(str) == campaign_id
+    ].copy()
+
+    ad_ids = set(
+        campaign_ads["ad_id"].dropna().astype(str)
+    )
+
+    # 3. Delivery records must have occurred by as_of.
+    delivery = tables["delivery"]
+
+    matching_delivery = delivery[
+        delivery["scope_id"].astype(str).isin(scope_ids)
+        & delivery["ad_id"].astype(str).isin(ad_ids)
+    ].copy()
+
+    delivery_dates = date_series(
+        matching_delivery,
+        "delivery_date"
+    )
+
+    valid_delivery = (
+        delivery_dates.notna()
+        & (delivery_dates <= as_of)
+    )
+
+    case_delivery = matching_delivery.loc[
+        valid_delivery
+    ].copy()
+
+    excluded_future_or_undated_deliveries = int(
+        (~valid_delivery).sum()
+    )
+
+    delivery_ids = set(
+        case_delivery["delivery_id"].dropna().astype(str)
+    )
+
+    # 4. Primary outcome reports.
+    matching_outcomes = tables["outcomes"][
+        tables["outcomes"]["delivery_id"].astype(str).isin(
+            delivery_ids
+        )
+    ].copy()
+
+    case_outcomes, excluded_outcomes = (
+        filter_available_by_report_date(
+            matching_outcomes,
+            as_of,
+            "reported_on"
+        )
+    )
+
+    case_outcomes = add_settlement_status(
+        case_outcomes,
+        as_of
+    )
+
+    # 5. Protected secondary metric reports.
+    matching_secondary = tables["secondary"][
+        tables["secondary"]["delivery_id"].astype(str).isin(
+            delivery_ids
+        )
+    ].copy()
+
+    case_secondary, excluded_secondary = (
+        filter_available_by_report_date(
+            matching_secondary,
+            as_of,
+            "reported_on"
+        )
+    )
+
+    case_secondary = add_settlement_status(
+        case_secondary,
+        as_of
+    )
+
+    # 6. Ad limits known by as_of.
+    matching_limits = tables["limits"][
+        tables["limits"]["scope_id"].astype(str).isin(scope_ids)
+        & tables["limits"]["ad_id"].astype(str).isin(ad_ids)
+    ].copy()
+
+    case_limits, excluded_limits = (
+        filter_available_by_report_date(
+            matching_limits,
+            as_of,
+            "reported_on"
+        )
+    )
+
+    # 7. A/B tests known by as_of.
+    matching_ab = tables["ab_tests"][
+        tables["ab_tests"]["delivery_id"].astype(str).isin(
+            delivery_ids
+        )
+    ].copy()
+
+    case_ab, excluded_ab = filter_available_by_report_date(
+        matching_ab,
+        as_of,
+        "reported_on"
+    )
+
+    # 8. Video segment evidence known by as_of.
+    matching_video = tables["video"][
+        tables["video"]["delivery_id"].astype(str).isin(
+            delivery_ids
+        )
+    ].copy()
+
+    case_video, excluded_video = (
+        filter_available_by_report_date(
+            matching_video,
+            as_of,
+            "reported_on"
+        )
+    )
+
+    # 9. Eligibility summary.
+    eligible_column = (
+        "eligible" if "eligible" in case_scopes.columns else None
+    )
+
+    eligible_scope_count = 0
+
+    if eligible_column:
+        eligible_scope_count = int(
+            (
+                pd.to_numeric(
+                    case_scopes[eligible_column],
+                    errors="coerce"
+                ) == 1
+            ).sum()
+        )
+
+    # 10. Output.
+    return {
+        "case_id": case_id,
+        "campaign_id": campaign_id,
+        "as_of": as_of.strftime("%Y-%m-%d"),
+        "decision_deadline": safe_value(
+            request.get("decision_deadline")
+        ),
+
+        "request": {
+            str(k): safe_value(v)
+            for k, v in request.items()
+        },
+
+        "evidence_counts": {
+            "scopes": len(case_scopes),
+            "eligible_scopes": eligible_scope_count,
+            "ads": len(campaign_ads),
+            "deliveries_available_by_as_of": len(case_delivery),
+            "outcome_reports_known_by_as_of": len(case_outcomes),
+            "confirmed_outcome_reports": int(
+                (case_outcomes["evidence_status"] == "confirmed").sum()
+            ),
+            "pending_outcome_reports": int(
+                (case_outcomes["evidence_status"] == "pending").sum()
+            ),
+            "secondary_reports_known_by_as_of": len(case_secondary),
+            "confirmed_secondary_reports": int(
+                (case_secondary["evidence_status"] == "confirmed").sum()
+            ),
+            "pending_secondary_reports": int(
+                (case_secondary["evidence_status"] == "pending").sum()
+            ),
+            "ad_limits_known_by_as_of": len(case_limits),
+            "ab_tests_known_by_as_of": len(case_ab),
+            "video_records_known_by_as_of": len(case_video),
+        },
+
+        "excluded_counts": {
+            "future_or_undated_deliveries":
+                excluded_future_or_undated_deliveries,
+            "future_or_undated_outcome_reports":
+                excluded_outcomes,
+            "future_or_undated_secondary_reports":
+                excluded_secondary,
+            "future_or_undated_ad_limits":
+                excluded_limits,
+            "future_or_undated_ab_tests":
+                excluded_ab,
+            "future_or_undated_video_records":
+                excluded_video,
+        },
+
+        "evidence": {
+            "scopes": dataframe_records(case_scopes),
+            "ads": dataframe_records(campaign_ads),
+            "deliveries": dataframe_records(case_delivery),
+            "outcome_reports": dataframe_records(case_outcomes),
+            "secondary_reports": dataframe_records(case_secondary),
+            "ad_limits": dataframe_records(case_limits),
+            "ab_tests": dataframe_records(case_ab),
+            "video_segment_metrics": dataframe_records(case_video),
+        },
+    }
+
+
+# ============================================================
+# VALIDATION
+# ============================================================
+
+def validate_case(evidence: dict) -> list[str]:
+    errors = []
+
+    case_id = evidence["case_id"]
+    as_of = pd.Timestamp(evidence["as_of"])
+
+    for section in (
+        "deliveries",
+        "outcome_reports",
+        "secondary_reports",
+        "ad_limits",
+        "ab_tests",
+        "video_segment_metrics",
+    ):
+        for record in evidence["evidence"][section]:
+            date_column = (
+                "delivery_date" if section == "deliveries"
+                else "reported_on"
+            )
+
+            value = record.get(date_column)
+
+            if value is None:
+                errors.append(
+                    f"{case_id}: missing {date_column} in {section}"
+                )
+                continue
+
+            record_date = pd.to_datetime(value, errors="coerce")
+
+            if pd.isna(record_date) or record_date.normalize() > as_of:
+                errors.append(
+                    f"{case_id}: future or invalid {date_column} "
+                    f"in {section}"
+                )
+
+    for section in ("outcome_reports", "secondary_reports"):
+        for record in evidence["evidence"][section]:
+            status = record.get("evidence_status")
+
+            if status not in (
+                "confirmed",
+                "pending",
+                "settlement_date_unavailable"
+            ):
+                errors.append(
+                    f"{case_id}: invalid settlement status in {section}"
+                )
+
+    return errors
+
+
+# ============================================================
+# MAIN
+# ============================================================
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Date-aware campaign evidence retrieval."
+    )
+
+    parser.add_argument(
+        "--sample-size",
+        type=int,
+        default=5
+    )
+
+    parser.add_argument(
+        "--case-id",
+        default=None
+    )
+
+    args = parser.parse_args()
+
+    if args.sample_size <= 0:
+        raise ValueError("--sample-size must be greater than zero")
+
+    RESULTS.mkdir(parents=True, exist_ok=True)
+
+    print("=" * 65)
+    print("STEP 18 - DATE-AWARE EVIDENCE RETRIEVAL")
+    print("=" * 65)
+
+    requests = load_requests()
+    tables = read_database_tables()
+
+    print(f"\nMarketing requests: {len(requests)}")
+
+    for key, table in tables.items():
+        print(f"{key:12s}: {len(table)} records")
+
+    if args.case_id:
+        selected = requests[
+            requests["case_id"].astype(str) == args.case_id
+        ]
+
+        if selected.empty:
+            raise ValueError(f"Case not found: {args.case_id}")
+    else:
+        selected = requests.head(args.sample_size)
+
+    results = []
+    errors = []
+
+    print(f"\nProcessing {len(selected)} request(s)...")
+
+    for _, row in selected.iterrows():
+        evidence = retrieve_case(row.to_dict(), tables)
+        case_errors = validate_case(evidence)
+
+        errors.extend(case_errors)
+        results.append(evidence)
+
+        counts = evidence["evidence_counts"]
+
+        print(
+            f"{evidence['case_id']}: "
+            f"{counts['deliveries_available_by_as_of']} deliveries, "
+            f"{counts['confirmed_outcome_reports']} confirmed outcomes, "
+            f"{counts['pending_outcome_reports']} pending outcomes, "
+            f"{counts['confirmed_secondary_reports']} confirmed "
+            f"secondary reports"
+        )
+
+    excluded_totals = {}
+
+    for item in results:
+        for key, value in item["excluded_counts"].items():
+            excluded_totals[key] = (
+                excluded_totals.get(key, 0) + value
+            )
+
+    output = {
+        "step": 18,
+        "status": "completed_with_warnings" if errors else "completed",
+        "date_filtering": {
+            "cutoff_field": "as_of",
+            "delivery_date_rule": "delivery_date <= as_of",
+            "report_date_rule": "reported_on <= as_of",
+            "settlement_rule": (
+                "settles_on <= as_of means confirmed; "
+                "settles_on > as_of means pending"
+            ),
+        },
+        "processed_cases": len(results),
+        "validation_errors": errors,
+        "excluded_record_totals": excluded_totals,
+        "cases": results,
+    }
+
+    with OUTPUT_FILE.open("w", encoding="utf-8") as file:
+        json.dump(output, file, indent=2, ensure_ascii=False)
+
+    print("\n" + "=" * 65)
+    print("STEP 18 SUMMARY")
+    print("=" * 65)
+    print(f"Cases processed: {len(results)}")
+    print(f"Validation errors: {len(errors)}")
+    print(f"Output: {OUTPUT_FILE}")
+
+    print("\nExcluded records:")
+    for key, value in excluded_totals.items():
+        print(f"{key}: {value}")
+
+    if errors:
+        print("\nValidation errors:")
+        for error in errors:
+            print("-", error)
+
+    print("\nStep 18 retrieval run finished.")
+
+
+if __name__ == "__main__":
+    main()

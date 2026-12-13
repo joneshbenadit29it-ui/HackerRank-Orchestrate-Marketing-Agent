@@ -1,0 +1,200 @@
+=================================================================
+HACKERRANK ORCHESTRATE - CHALLENGE INVENTORY
+=================================================================
+
+SUMMARY
+csv_file_count: 4
+sqlite_database_count: 8
+sqlite_table_count: 8
+total_csv_rows_across_files: 574
+media_file_count: 88
+other_file_count: 119
+problem_statement_readable: True
+
+CSV FILES
+
+dataset\marketing_requests.csv
+Readable: True
+Rows: 500
+Columns: case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event, outcome_value_usd, incentive_cost_usd, secondary_metric, secondary_operator, secondary_limit_pct
+
+dataset\output.csv
+Readable: True
+Rows: 0
+Columns: case_id, allocations_json, unallocated_budget_usd, decision_metrics_json, creative_recommendations_json, comparisons_json, evidence_refs_json, rationale
+
+dataset\sample_marketing_requests.csv
+Readable: True
+Rows: 37
+Columns: case_id, campaign_id, question, as_of, decision_deadline, budget_usd, objective, success_event, outcome_value_usd, incentive_cost_usd, secondary_metric, secondary_operator, secondary_limit_pct
+
+dataset\sample_output.csv
+Readable: True
+Rows: 37
+Columns: case_id, allocations_json, unallocated_budget_usd, decision_metrics_json, creative_recommendations_json, comparisons_json, evidence_refs_json, rationale
+
+SQLITE DATABASES
+
+DATABASE: dataset\ab_tests.sqlite
+Readable: True
+
+  TABLE: ab_tests
+  Rows: 210
+    - comparison_id (TEXT)
+    - arm_id (TEXT)
+    - delivery_id (TEXT)
+    - assignment_method (TEXT)
+    - changed_element (TEXT)
+    - held_fixed (TEXT)
+    - reported_on (TEXT)
+
+DATABASE: dataset\ad_limits.sqlite
+Readable: True
+
+  TABLE: ad_limits
+  Rows: 792
+    - limit_id (TEXT)
+    - scope_id (TEXT)
+    - ad_id (TEXT)
+    - max_spend_usd (REAL)
+    - remaining_capacity (INTEGER)
+    - effective_on (TEXT)
+    - reported_on (TEXT)
+    - reason (TEXT)
+
+DATABASE: dataset\ads.sqlite
+Readable: True
+
+  TABLE: ads
+  Rows: 221
+    - ad_id (TEXT)
+    - campaign_id (TEXT)
+    - ad_copy (TEXT)
+    - cta (TEXT)
+    - media_path (TEXT)
+    - ad_source (TEXT)
+    - brand (TEXT)
+
+DATABASE: dataset\case_scopes.sqlite
+Readable: True
+
+  TABLE: case_scopes
+  Rows: 1239
+    - scope_id (TEXT)
+    - case_id (TEXT)
+    - country (TEXT)
+    - region (TEXT)
+    - audience (TEXT)
+    - platform (TEXT)
+    - channel (TEXT)
+    - device (TEXT)
+    - os (TEXT)
+    - language (TEXT)
+    - age_band (TEXT)
+    - eligible (INTEGER)
+    - max_spend_usd (REAL)
+
+DATABASE: dataset\delivery_report.sqlite
+Readable: True
+
+  TABLE: delivery_report
+  Rows: 2155
+    - delivery_id (TEXT)
+    - scope_id (TEXT)
+    - delivery_date (TEXT)
+    - impressions (INTEGER)
+    - clicks (INTEGER)
+    - interactions (INTEGER)
+    - video_starts (INTEGER)
+    - spend_usd (REAL)
+    - ad_id (TEXT)
+
+DATABASE: dataset\outcome_reports.sqlite
+Readable: True
+
+  TABLE: outcome_reports
+  Rows: 4571
+    - report_id (TEXT)
+    - delivery_id (TEXT)
+    - event (TEXT)
+    - stage (TEXT)
+    - count (INTEGER)
+    - reported_on (TEXT)
+    - settles_on (TEXT)
+    - measurement_definition (TEXT)
+
+DATABASE: dataset\secondary_reports.sqlite
+Readable: True
+
+  TABLE: secondary_reports
+  Rows: 2193
+    - report_id (TEXT)
+    - delivery_id (TEXT)
+    - metric (TEXT)
+    - numerator (INTEGER)
+    - denominator (INTEGER)
+    - window_days (INTEGER)
+    - reported_on (TEXT)
+    - settles_on (TEXT)
+
+DATABASE: dataset\video_segment_metrics.sqlite
+Readable: True
+
+  TABLE: video_segment_metrics
+  Rows: 594
+    - segment_report_id (TEXT)
+    - delivery_id (TEXT)
+    - segment_start_ms (INTEGER)
+    - segment_end_ms (INTEGER)
+    - playbacks_at_start (INTEGER)
+    - playbacks_at_end (INTEGER)
+    - cta_clicks (INTEGER)
+    - reported_on (TEXT)
+
+MEDIA
+Total media files: 88
+.mp4: 28
+.jpg: 60
+
+PROBLEM STATEMENT
+Readable: True
+Lines: 110
+
+Headings:
+# Are the Campaigns Working?
+## What You Need to Build
+### What you can compare
+### When to use an A/B comparison
+### Match the creative to the placement
+### How to use creatives and peer ads
+## Files Provided
+## Input
+## Required Output
+### `output.csv`
+### `evaluation.md` inside `code.zip`
+### Token Usage and Cost Analysis
+
+OUTPUT TEMPLATE
+{
+  "file": "dataset\\output.csv",
+  "type": "CSV",
+  "readable": true,
+  "rows": 0,
+  "columns": [
+    "case_id",
+    "allocations_json",
+    "unallocated_budget_usd",
+    "decision_metrics_json",
+    "creative_recommendations_json",
+    "comparisons_json",
+    "evidence_refs_json",
+    "rationale"
+  ],
+  "sample_rows": [],
+  "error": null,
+  "purpose": "Official output template"
+}
+
+=================================================================
+END OF INVENTORY
+=================================================================

@@ -1,0 +1,1872 @@
+{
+    "project": "HackerRank Orchestrate December 2026",
+    "challenge": "Are the Campaigns Working?",
+    "generated_at_utc": "2026-12-13T03:33:39.765848+00:00",
+    "project_root": "C:\\Users\\joseph selvan .s\\OneDrive\\Documents\\Desktop\\HackerRank_Orchestrate_2026\\challenge_repo",
+    "dataset_directory_exists": true,
+    "csv_files": [
+        {
+            "file": "dataset\\marketing_requests.csv",
+            "type": "CSV",
+            "readable": true,
+            "rows": 500,
+            "columns": [
+                "case_id",
+                "campaign_id",
+                "question",
+                "as_of",
+                "decision_deadline",
+                "budget_usd",
+                "objective",
+                "success_event",
+                "outcome_value_usd",
+                "incentive_cost_usd",
+                "secondary_metric",
+                "secondary_operator",
+                "secondary_limit_pct"
+            ],
+            "sample_rows": [
+                {
+                    "case_id": "case_36",
+                    "campaign_id": "campaign_02",
+                    "question": "We can run one more $125 block for Target. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_09 and $25 for ad_11. These amounts already reflect returns and offer credits. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+                    "as_of": "2026-12-16",
+                    "decision_deadline": "2026-12-19",
+                    "budget_usd": "125",
+                    "objective": "net_value",
+                    "success_event": "net_fulfilled_featured_apple_unit",
+                    "outcome_value_usd": "",
+                    "incentive_cost_usd": "",
+                    "secondary_metric": "late_gift_fulfillment_rate",
+                    "secondary_operator": "<=",
+                    "secondary_limit_pct": "6"
+                },
+                {
+                    "case_id": "case_37",
+                    "campaign_id": "campaign_21",
+                    "question": "The latest performance deck credits one creative for fulfilled first app orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+                    "as_of": "2026-10-15",
+                    "decision_deadline": "2026-10-19",
+                    "budget_usd": "130",
+                    "objective": "cost_per_outcome",
+                    "success_event": "fulfilled_first_app_order_from_new_install",
+                    "outcome_value_usd": "",
+                    "incentive_cost_usd": "",
+                    "secondary_metric": "seven_day_uninstall_rate",
+                    "secondary_operator": "<=",
+                    "secondary_limit_pct": "10"
+                },
+                {
+                    "case_id": "case_38",
+                    "campaign_id": "campaign_15",
+                    "question": "Which creative earns the next $145 when the client is optimizing for fulfilled featured multipack orders and caps the stock-related cancellation rate at 8%? Count each paid order for the featured multipack once it is fulfilled.",
+                    "as_of": "2026-12-20",
+                    "decision_deadline": "2026-12-23",
+                    "budget_usd": "145",
+                    "objective": "cost_per_outcome",
+                    "success_event": "fulfilled_featured_multipack_order",
+                    "outcome_value_usd": "",
+                    "incentive_cost_usd": "",
+                    "secondary_metric": "stock_related_cancellation_rate",
+                    "secondary_operator": "<=",
+                    "secondary_limit_pct": "8"
+                }
+            ],
+            "error": null
+        },
+        {
+            "file": "dataset\\output.csv",
+            "type": "CSV",
+            "readable": true,
+            "rows": 0,
+            "columns": [
+                "case_id",
+                "allocations_json",
+                "unallocated_budget_usd",
+                "decision_metrics_json",
+                "creative_recommendations_json",
+                "comparisons_json",
+                "evidence_refs_json",
+                "rationale"
+            ],
+            "sample_rows": [],
+            "error": null
+        },
+        {
+            "file": "dataset\\sample_marketing_requests.csv",
+            "type": "CSV",
+            "readable": true,
+            "rows": 37,
+            "columns": [
+                "case_id",
+                "campaign_id",
+                "question",
+                "as_of",
+                "decision_deadline",
+                "budget_usd",
+                "objective",
+                "success_event",
+                "outcome_value_usd",
+                "incentive_cost_usd",
+                "secondary_metric",
+                "secondary_operator",
+                "secondary_limit_pct"
+            ],
+            "sample_rows": [
+                {
+                    "case_id": "case_01",
+                    "campaign_id": "campaign_03",
+                    "question": "Boston's cheaper Starbucks video is on the booking list and Seattle has a video and a text ad under review. Divide the $180 using the completed Boston comparison and the Seattle reports visible at cutoff. Explain why the pending Seattle text result cannot change today's booking, then propose a single opening-shot test with a timestamp. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+                    "as_of": "2026-06-05",
+                    "decision_deadline": "2026-06-07",
+                    "budget_usd": "180.0",
+                    "objective": "cost_per_outcome",
+                    "success_event": "first_fulfilled_attributed_app_order",
+                    "outcome_value_usd": "",
+                    "incentive_cost_usd": "",
+                    "secondary_metric": "seven_day_uninstall_rate",
+                    "secondary_operator": "<=",
+                    "secondary_limit_pct": "10.0"
+                },
+                {
+                    "case_id": "case_02",
+                    "campaign_id": "campaign_01",
+                    "question": "An IKEA reviewer copied the 30 Chicago kit requests into the approval sheet. Find the delivery those requests came from and check whether that audience can be booked. Put together the New York and Chicago allocation with the $171 on hand and show why the city name alone gives the wrong answer. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+                    "as_of": "2026-01-17",
+                    "decision_deadline": "2026-01-20",
+                    "budget_usd": "171.0",
+                    "objective": "cost_per_outcome",
+                    "success_event": "confirmed_eligible_kit_request",
+                    "outcome_value_usd": "",
+                    "incentive_cost_usd": "",
+                    "secondary_metric": "kit_request_rejection_rate",
+                    "secondary_operator": "<=",
+                    "secondary_limit_pct": "8"
+                },
+                {
+                    "case_id": "case_03",
+                    "campaign_id": "campaign_02",
+                    "question": "Target has a Chicago holiday pickup slot open. The Chicago creative with the most eligible fulfilled units also logged late orders. Work out the largest number of late orders that its reviewed cohort could tolerate under the limit. Then book the slot and account for the Twin Cities balance. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+                    "as_of": "2026-12-11",
+                    "decision_deadline": "2026-12-13",
+                    "budget_usd": "185.0",
+                    "objective": "max_confirmed_outcomes",
+                    "success_event": "net_fulfilled_featured_apple_unit",
+                    "outcome_value_usd": "",
+                    "incentive_cost_usd": "",
+                    "secondary_metric": "late_gift_fulfillment_rate",
+                    "secondary_operator": "<=",
+                    "secondary_limit_pct": "6"
+                }
+            ],
+            "error": null
+        },
+        {
+            "file": "dataset\\sample_output.csv",
+            "type": "CSV",
+            "readable": true,
+            "rows": 37,
+            "columns": [
+                "case_id",
+                "allocations_json",
+                "unallocated_budget_usd",
+                "decision_metrics_json",
+                "creative_recommendations_json",
+                "comparisons_json",
+                "evidence_refs_json",
+                "rationale"
+            ],
+            "sample_rows": [
+                {
+                    "case_id": "case_01",
+                    "allocations_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_110\"},\"allocation_usd\":55},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_29\"},\"allocation_usd\":110}]",
+                    "unallocated_budget_usd": "15",
+                    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_110\"},\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":12.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_110\"},\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":4.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_29\"},\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":3.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_29\"},\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}}]",
+                    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_13\",\"element\":\"video opening\",\"reference\":\"00:03–00:04\",\"proposed_change\":\"Open with the phone shot and the on-screen line “Order ahead in the app.”\",\"reason\":\"The phone shot gives viewers a clear next step. Test it up front and measure completed orders.\",\"source_id\":\"video-segment_02\"}]",
+                    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_01\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"video attached versus text only\"],\"held_fixed\":[\"copy\",\"CTA\",\"offer\",\"audience\",\"placement\",\"spend\"],\"finding\":\"Video was cheaper at $6 per fulfilled order, but 12% uninstalls missed the 10% limit. Text passed at 4% and cost $9 per order.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current opening\",\"order ahead shown first\"],\"varied\":[\"opening scene\"],\"held_fixed\":[\"Seattle audience\",\"copy\",\"CTA\",\"offer\",\"placement\"],\"decision_rule\":\"Switch if the edit lowers cost per fulfilled first order and seven-day uninstalls stay at or below 10% after both arms settle.\"}]",
+                    "evidence_refs_json": "[{\"source_id\":\"case_01\",\"detail\":\"$180 remaining and 10% maximum uninstall rate\"},{\"source_id\":\"ab-test_01\",\"detail\":\"Boston video versus text comparison\"},{\"source_id\":\"outcome-report_02\",\"detail\":\"Video produced 12 qualifying Boston orders\"},{\"source_id\":\"secondary-report_01\",\"detail\":\"Boston video had 3 uninstalls from 25 reviewed installs\"},{\"source_id\":\"outcome-report_04\",\"detail\":\"Text produced 8 qualifying Boston orders\"},{\"source_id\":\"secondary-report_02\",\"detail\":\"Boston text had 1 uninstall from 25 reviewed installs\"},{\"source_id\":\"ad-limit_01\",\"detail\":\"Boston text is capped at $55\"},{\"source_id\":\"outcome-report_06\",\"detail\":\"Video produced 15 qualifying Seattle orders\"},{\"source_id\":\"secondary-report_03\",\"detail\":\"Seattle video had 1 uninstall from 30 reviewed installs\"},{\"source_id\":\"secondary-report_04\",\"detail\":\"Seattle text uninstall count was pending\"},{\"source_id\":\"scope_29\",\"detail\":\"Seattle allocation limit is $110\"},{\"source_id\":\"video-segment_02\",\"detail\":\"Phone shot and “Order ahead in the app” at 00:03–00:04\"},{\"source_id\":\"delivery_04\",\"detail\":\"ad_12 ran in Seattle on May 31. $90 spent, 7,430 impressions, 151 clicks.\"}]",
+                    "rationale": "Use Boston text. The video is cheaper per order but misses the uninstall limit. In Seattle, the text ad’s uninstall report arrives Jun 8, a day late for this decision. Keep the Seattle video and try the order-ahead phone shot as its opener."
+                },
+                {
+                    "case_id": "case_02",
+                    "allocations_json": "[{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_54\"},\"allocation_usd\":77},{\"ad_variant_id\":\"ad_04\",\"scope\":{\"scope_id\":\"scope_40\"},\"allocation_usd\":77}]",
+                    "unallocated_budget_usd": "17",
+                    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_40\"},\"spend_usd\":62.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.77,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"unit\":\"percent\",\"value\":7.14,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true}},{\"ad_variant_id\":\"ad_03\",\"scope\":{\"scope_id\":\"scope_40\"},\"spend_usd\":58.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.8,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"unit\":\"percent\",\"value\":9.09,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":false}},{\"ad_variant_id\":\"ad_03\",\"scope\":{\"scope_id\":\"scope_54\"},\"spend_usd\":65.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"unit\":\"percent\",\"value\":7.14,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true}},{\"ad_variant_id\":\"ad_02\",\"scope\":{\"scope_id\":\"scope_40\"},\"spend_usd\":82.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.12,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":null}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_40\"},\"spend_usd\":72.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.6,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"unit\":\"percent\",\"value\":20.0,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":false}},{\"ad_variant_id\":\"ad_04\",\"scope\":{\"scope_id\":\"scope_40\"},\"spend_usd\":75.0,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.95,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"unit\":\"percent\",\"value\":5.0,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true}},{\"ad_variant_id\":\"ad_02\",\"scope\":{\"scope_id\":\"scope_54\"},\"spend_usd\":68.0,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.24,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"unit\":\"percent\",\"value\":19.23,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":false}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_54\"},\"spend_usd\":52.0,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.74,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"unit\":\"percent\",\"value\":5.0,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true}},{\"ad_variant_id\":\"ad_04\",\"scope\":{\"scope_id\":\"scope_54\"},\"spend_usd\":82.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.12,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":null}},{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_54\"},\"spend_usd\":79.0,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.88,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"unit\":\"percent\",\"value\":11.11,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":false}}]",
+                    "creative_recommendations_json": "[]",
+                    "comparisons_json": "[]",
+                    "evidence_refs_json": "[{\"source_id\":\"case_02\",\"detail\":\"Lower cost per confirmed eligible kit request. The budget is $171 and the evidence cutoff is Jan 17.\"},{\"source_id\":\"scope_40\",\"detail\":\"Eligible placement in Chicago. Spend cap $77.\"},{\"source_id\":\"outcome-report_36\",\"detail\":\"Chicago qualifying outcome report for ad_01\"},{\"source_id\":\"secondary-report_21\",\"detail\":\"Kit request rejection rate was 1 of 14 over 3 days.\"},{\"source_id\":\"outcome-report_38\",\"detail\":\"Chicago qualifying outcome report for ad_03\"},{\"source_id\":\"secondary-report_22\",\"detail\":\"Kit request rejection rate was 1 of 11 over 3 days.\"},{\"source_id\":\"scope_54\",\"detail\":\"Eligible placement in New York City. Spend cap $77.\"},{\"source_id\":\"outcome-report_16\",\"detail\":\"New York City qualifying outcome report for ad_03\"},{\"source_id\":\"secondary-report_10\",\"detail\":\"Kit request rejection rate was 1 of 14 over 3 days.\"},{\"source_id\":\"outcome-report_34\",\"detail\":\"Chicago qualifying outcome report for ad_02\"},{\"source_id\":\"secondary-report_19\",\"detail\":\"Kit request rejection rate is pending. Expected Jan 18.\"},{\"source_id\":\"outcome-report_30\",\"detail\":\"Chicago qualifying outcome report for ad_05\"},{\"source_id\":\"secondary-report_17\",\"detail\":\"Kit request rejection rate was 5 of 25 over 3 days.\"},{\"source_id\":\"outcome-report_32\",\"detail\":\"Chicago qualifying outcome report for ad_04\"},{\"source_id\":\"secondary-report_18\",\"detail\":\"Kit request rejection rate was 1 of 20 over 3 days.\"},{\"source_id\":\"outcome-report_10\",\"detail\":\"New York City qualifying outcome report for ad_02\"},{\"source_id\":\"secondary-report_06\",\"detail\":\"Kit request rejection rate was 5 of 26 over 3 days.\"},{\"source_id\":\"outcome-report_12\",\"detail\":\"New York City qualifying outcome report for ad_05\"},{\"source_id\":\"secondary-report_07\",\"detail\":\"Kit request rejection rate was 1 of 20 over 3 days.\"},{\"source_id\":\"outcome-report_14\",\"detail\":\"New York City qualifying outcome report for ad_04\"},{\"source_id\":\"secondary-report_08\",\"detail\":\"Kit request rejection rate is pending. Expected Jan 18.\"},{\"source_id\":\"outcome-report_18\",\"detail\":\"New York City qualifying outcome report for ad_01\"},{\"source_id\":\"secondary-report_11\",\"detail\":\"Kit request rejection rate was 1 of 9 over 3 days.\"},{\"source_id\":\"delivery_06\",\"detail\":\"ad_05 ran in New York City on Jan 6 and spent $52.\"},{\"source_id\":\"delivery_16\",\"detail\":\"ad_04 ran in Chicago on Jan 6 and spent $75.\"},{\"source_id\":\"delivery_20\",\"detail\":\"ad_03 ran in Chicago on Jan 5. $63 spent, 3,964 impressions, 106 clicks.\"}]",
+                    "rationale": "Chicago’s 30-request line came from an ineligible audience. Use ad_04 there, with 19 eligible requests and a 5% rejection rate. Keep the approved New York placement."
+                },
+                {
+                    "case_id": "case_03",
+                    "allocations_json": "[{\"ad_variant_id\":\"ad_06\",\"scope\":{\"scope_id\":\"scope_76\"},\"allocation_usd\":73}]",
+                    "unallocated_budget_usd": "112",
+                    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_08\",\"scope\":{\"scope_id\":\"scope_115\"},\"spend_usd\":64.0,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":17,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":19.05,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":false}},{\"ad_variant_id\":\"ad_06\",\"scope\":{\"scope_id\":\"scope_115\"},\"spend_usd\":64.0,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":14,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":6.67,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":false}},{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_115\"},\"spend_usd\":64.0,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":8,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":11.11,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":false}},{\"ad_variant_id\":\"ad_07\",\"scope\":{\"scope_id\":\"scope_115\"},\"spend_usd\":64.0,\"qualifying_outcomes\":6,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":6,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":14.29,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":false}},{\"ad_variant_id\":\"ad_07\",\"scope\":{\"scope_id\":\"scope_76\"},\"spend_usd\":64.0,\"qualifying_outcomes\":5,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":5,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":16.67,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":false}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_115\"},\"spend_usd\":64.0,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":11,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":null}},{\"ad_variant_id\":\"ad_06\",\"scope\":{\"scope_id\":\"scope_76\"},\"spend_usd\":64.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":15,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":4.17,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":true}},{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_76\"},\"spend_usd\":64.0,\"qualifying_outcomes\":9,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":9,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":10.0,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":false}},{\"ad_variant_id\":\"ad_08\",\"scope\":{\"scope_id\":\"scope_76\"},\"spend_usd\":64.0,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":19,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":17.39,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":false}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_76\"},\"spend_usd\":64.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":13,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":null}}]",
+                    "creative_recommendations_json": "[]",
+                    "comparisons_json": "[]",
+                    "evidence_refs_json": "[{\"source_id\":\"case_03\",\"detail\":\"Maximize confirmed results for net fulfilled featured apple unit. The budget is $185 and the evidence cutoff is Dec 11.\"},{\"source_id\":\"scope_115\",\"detail\":\"Eligible placement in Twin Cities. Spend cap $0.\"},{\"source_id\":\"outcome-report_50\",\"detail\":\"Twin Cities qualifying outcome report for ad_08\"},{\"source_id\":\"secondary-report_28\",\"detail\":\"Late gift fulfillment rate was 4 of 21 over 3 days.\"},{\"source_id\":\"outcome-report_52\",\"detail\":\"Twin Cities qualifying outcome report for ad_06\"},{\"source_id\":\"secondary-report_29\",\"detail\":\"Late gift fulfillment rate was 1 of 15 over 3 days.\"},{\"source_id\":\"outcome-report_56\",\"detail\":\"Twin Cities qualifying outcome report for ad_09\"},{\"source_id\":\"secondary-report_32\",\"detail\":\"Late gift fulfillment rate was 1 of 9 over 3 days.\"},{\"source_id\":\"outcome-report_58\",\"detail\":\"Twin Cities qualifying outcome report for ad_07\"},{\"source_id\":\"secondary-report_33\",\"detail\":\"Late gift fulfillment rate was 1 of 7 over 3 days.\"},{\"source_id\":\"scope_76\",\"detail\":\"Eligible placement in Chicago. Spend cap $73.\"},{\"source_id\":\"outcome-report_78\",\"detail\":\"Chicago qualifying outcome report for ad_07\"},{\"source_id\":\"secondary-report_44\",\"detail\":\"Late gift fulfillment rate was 1 of 6 over 3 days.\"},{\"source_id\":\"outcome-report_54\",\"detail\":\"Twin Cities qualifying outcome report for ad_11\"},{\"source_id\":\"secondary-report_30\",\"detail\":\"Late gift fulfillment rate is pending. Expected Dec 12.\"},{\"source_id\":\"outcome-report_72\",\"detail\":\"Chicago qualifying outcome report for ad_06\"},{\"source_id\":\"secondary-report_40\",\"detail\":\"Late gift fulfillment rate was 1 of 24 over 3 days.\"},{\"source_id\":\"outcome-report_76\",\"detail\":\"Chicago qualifying outcome report for ad_09\"},{\"source_id\":\"secondary-report_43\",\"detail\":\"Late gift fulfillment rate was 1 of 10 over 3 days.\"},{\"source_id\":\"outcome-report_70\",\"detail\":\"Chicago qualifying outcome report for ad_08\"},{\"source_id\":\"secondary-report_39\",\"detail\":\"Late gift fulfillment rate was 4 of 23 over 3 days.\"},{\"source_id\":\"outcome-report_74\",\"detail\":\"Chicago qualifying outcome report for ad_11\"},{\"source_id\":\"secondary-report_41\",\"detail\":\"Late gift fulfillment rate is pending. Expected Dec 12.\"},{\"source_id\":\"delivery_36\",\"detail\":\"ad_06 ran in Chicago on Nov 29 and spent $64.\"},{\"source_id\":\"delivery_35\",\"detail\":\"ad_08 ran in Chicago on Nov 30. $64 spent, 7,734 impressions, 152 clicks.\"}]",
+                    "rationale": "The Twin Cities buy has ended. In Chicago, ad_08 had four late orders out of 23 and failed the 6% limit. Ad_06 passed with one late order out of 24."
+                }
+            ],
+            "error": null
+        }
+    ],
+    "sqlite_databases": [
+        {
+            "file": "dataset\\ab_tests.sqlite",
+            "type": "SQLite",
+            "readable": true,
+            "tables": [
+                {
+                    "table_name": "ab_tests",
+                    "row_count": 210,
+                    "columns": [
+                        {
+                            "name": "comparison_id",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": true
+                        },
+                        {
+                            "name": "arm_id",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": true
+                        },
+                        {
+                            "name": "delivery_id",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": true
+                        },
+                        {
+                            "name": "assignment_method",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "changed_element",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "held_fixed",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "reported_on",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        }
+                    ]
+                }
+            ],
+            "error": null
+        },
+        {
+            "file": "dataset\\ad_limits.sqlite",
+            "type": "SQLite",
+            "readable": true,
+            "tables": [
+                {
+                    "table_name": "ad_limits",
+                    "row_count": 792,
+                    "columns": [
+                        {
+                            "name": "limit_id",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": true
+                        },
+                        {
+                            "name": "scope_id",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "ad_id",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "max_spend_usd",
+                            "type": "REAL",
+                            "not_null": false,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "remaining_capacity",
+                            "type": "INTEGER",
+                            "not_null": false,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "effective_on",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "reported_on",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "reason",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        }
+                    ]
+                }
+            ],
+            "error": null
+        },
+        {
+            "file": "dataset\\ads.sqlite",
+            "type": "SQLite",
+            "readable": true,
+            "tables": [
+                {
+                    "table_name": "ads",
+                    "row_count": 221,
+                    "columns": [
+                        {
+                            "name": "ad_id",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": true
+                        },
+                        {
+                            "name": "campaign_id",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "ad_copy",
+                            "type": "TEXT",
+                            "not_null": false,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "cta",
+                            "type": "TEXT",
+                            "not_null": false,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "media_path",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "ad_source",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "brand",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        }
+                    ]
+                }
+            ],
+            "error": null
+        },
+        {
+            "file": "dataset\\case_scopes.sqlite",
+            "type": "SQLite",
+            "readable": true,
+            "tables": [
+                {
+                    "table_name": "case_scopes",
+                    "row_count": 1239,
+                    "columns": [
+                        {
+                            "name": "scope_id",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": true
+                        },
+                        {
+                            "name": "case_id",
+                            "type": "TEXT",
+                            "not_null": false,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "country",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "region",
+                            "type": "TEXT",
+                            "not_null": false,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "audience",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "platform",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "channel",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "device",
+                            "type": "TEXT",
+                            "not_null": false,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "os",
+                            "type": "TEXT",
+                            "not_null": false,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "language",
+                            "type": "TEXT",
+                            "not_null": false,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "age_band",
+                            "type": "TEXT",
+                            "not_null": false,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "eligible",
+                            "type": "INTEGER",
+                            "not_null": false,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "max_spend_usd",
+                            "type": "REAL",
+                            "not_null": false,
+                            "primary_key": false
+                        }
+                    ]
+                }
+            ],
+            "error": null
+        },
+        {
+            "file": "dataset\\delivery_report.sqlite",
+            "type": "SQLite",
+            "readable": true,
+            "tables": [
+                {
+                    "table_name": "delivery_report",
+                    "row_count": 2155,
+                    "columns": [
+                        {
+                            "name": "delivery_id",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": true
+                        },
+                        {
+                            "name": "scope_id",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "delivery_date",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "impressions",
+                            "type": "INTEGER",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "clicks",
+                            "type": "INTEGER",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "interactions",
+                            "type": "INTEGER",
+                            "not_null": false,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "video_starts",
+                            "type": "INTEGER",
+                            "not_null": false,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "spend_usd",
+                            "type": "REAL",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "ad_id",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        }
+                    ]
+                }
+            ],
+            "error": null
+        },
+        {
+            "file": "dataset\\outcome_reports.sqlite",
+            "type": "SQLite",
+            "readable": true,
+            "tables": [
+                {
+                    "table_name": "outcome_reports",
+                    "row_count": 4571,
+                    "columns": [
+                        {
+                            "name": "report_id",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": true
+                        },
+                        {
+                            "name": "delivery_id",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "event",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "stage",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "count",
+                            "type": "INTEGER",
+                            "not_null": false,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "reported_on",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "settles_on",
+                            "type": "TEXT",
+                            "not_null": false,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "measurement_definition",
+                            "type": "TEXT",
+                            "not_null": false,
+                            "primary_key": false
+                        }
+                    ]
+                }
+            ],
+            "error": null
+        },
+        {
+            "file": "dataset\\secondary_reports.sqlite",
+            "type": "SQLite",
+            "readable": true,
+            "tables": [
+                {
+                    "table_name": "secondary_reports",
+                    "row_count": 2193,
+                    "columns": [
+                        {
+                            "name": "report_id",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": true
+                        },
+                        {
+                            "name": "delivery_id",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "metric",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "numerator",
+                            "type": "INTEGER",
+                            "not_null": false,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "denominator",
+                            "type": "INTEGER",
+                            "not_null": false,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "window_days",
+                            "type": "INTEGER",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "reported_on",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "settles_on",
+                            "type": "TEXT",
+                            "not_null": false,
+                            "primary_key": false
+                        }
+                    ]
+                }
+            ],
+            "error": null
+        },
+        {
+            "file": "dataset\\video_segment_metrics.sqlite",
+            "type": "SQLite",
+            "readable": true,
+            "tables": [
+                {
+                    "table_name": "video_segment_metrics",
+                    "row_count": 594,
+                    "columns": [
+                        {
+                            "name": "segment_report_id",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": true
+                        },
+                        {
+                            "name": "delivery_id",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "segment_start_ms",
+                            "type": "INTEGER",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "segment_end_ms",
+                            "type": "INTEGER",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "playbacks_at_start",
+                            "type": "INTEGER",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "playbacks_at_end",
+                            "type": "INTEGER",
+                            "not_null": true,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "cta_clicks",
+                            "type": "INTEGER",
+                            "not_null": false,
+                            "primary_key": false
+                        },
+                        {
+                            "name": "reported_on",
+                            "type": "TEXT",
+                            "not_null": true,
+                            "primary_key": false
+                        }
+                    ]
+                }
+            ],
+            "error": null
+        }
+    ],
+    "media": {
+        "directory": "dataset\\media",
+        "exists": true,
+        "total_files": 88,
+        "extensions": {
+            ".mp4": 28,
+            ".jpg": 60
+        },
+        "files": [
+            {
+                "file": "dataset\\media\\amazon\\grocery-feeding-a-household-1075967455322605.mp4",
+                "size_bytes": 396607,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\amazon\\grocery-fiber-staples-1651592216504856.mp4",
+                "size_bytes": 366430,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\amul\\nashik-scooping-parlour-1931441694681199.jpg",
+                "size_bytes": 43232,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\amul\\parbhani-parlour-1705825387657865.jpg",
+                "size_bytes": 60292,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\anker-soundcore\\aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg",
+                "size_bytes": 77247,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\anker-soundcore\\aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg",
+                "size_bytes": 77587,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\apple\\android-trade-in-1059952120380116.jpg",
+                "size_bytes": 15238,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\apple\\iphone-trade-in-1446205074020714.jpg",
+                "size_bytes": 15217,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\att\\bring-your-phone-still-1448495016928983.jpg",
+                "size_bytes": 31201,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\att\\bring-your-phone-video-1001434886017838.mp4",
+                "size_bytes": 224529,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\barnes-and-noble\\calico-critters-country-home-1589523562945412.mp4",
+                "size_bytes": 953376,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\barnes-and-noble\\calico-critters-cozy-cottage-1540755104503237.mp4",
+                "size_bytes": 523062,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\best-buy\\garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+                "size_bytes": 43953,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\bose\\coastal-quietcomfort-headphones-4530401040552792.mp4",
+                "size_bytes": 509367,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\bose\\coastal-sport-open-earbuds-2400310990780695.jpg",
+                "size_bytes": 40986,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\cadbury\\secret-santa-jeff-15s-1869056634436699.mp4",
+                "size_bytes": 429478,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\cadbury\\secret-santa-jeff-6s-1654608049659933.mp4",
+                "size_bytes": 189048,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\cadbury\\secret-santa-shushing-santa-10s-4489686971290814.mp4",
+                "size_bytes": 200522,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\chagee\\tiramisu-teas-1-1714832280077078-01.jpg",
+                "size_bytes": 34507,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\chagee\\tiramisu-teas-1-1714832280077078-02.jpg",
+                "size_bytes": 35060,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\chagee\\tiramisu-teas-1-1714832280077078-03.jpg",
+                "size_bytes": 37917,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\chagee\\tiramisu-teas-2-1891550318706123-01.jpg",
+                "size_bytes": 34507,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\chagee\\tiramisu-teas-2-1891550318706123-02.jpg",
+                "size_bytes": 35060,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\chagee\\tiramisu-teas-2-1891550318706123-03.jpg",
+                "size_bytes": 37917,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\cursor\\demo-first-review-1533986461599660.mp4",
+                "size_bytes": 464381,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\cursor\\review-agent-work-faster-1594766782215046.mp4",
+                "size_bytes": 705324,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\dailyobjects\\stack-leatherette-camera-control-1737526587462512.mp4",
+                "size_bytes": 1734667,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\dailyobjects\\stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+                "size_bytes": 26259,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\dailyobjects\\stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+                "size_bytes": 25499,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\dailyobjects\\stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+                "size_bytes": 24195,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\dailyobjects\\stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+                "size_bytes": 26224,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\dailyobjects\\stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+                "size_bytes": 26504,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\dailyobjects\\stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+                "size_bytes": 19445,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\dailyobjects\\stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+                "size_bytes": 21824,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\dailyobjects\\stack-leatherette-fit-and-finish-2566306807184176-08.jpg",
+                "size_bytes": 20382,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\draftkings\\battle-royale-app-1697032385453118.jpg",
+                "size_bytes": 28951,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\draftkings\\football-season-app-1321092556798997.jpg",
+                "size_bytes": 27870,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\dunkin\\app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+                "size_bytes": 183713,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\flipkart\\apparel-first-order-2747340085716616.jpg",
+                "size_bytes": 15465,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\flipkart\\pet-accessory-first-order-4829636330599991.jpg",
+                "size_bytes": 26143,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\ford-pro-uk\\e-transit-custom-grant-1446723580690528.jpg",
+                "size_bytes": 54739,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\ford-pro-uk\\ranger-72-hour-test-drive-1346224535237521.jpg",
+                "size_bytes": 25198,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\github\\automate-release-notes-1123269653856922.mp4",
+                "size_bytes": 206824,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\github\\one-patch-every-repo-1029248403561261.mp4",
+                "size_bytes": 369800,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\gong-cha-vietnam\\mint-series-drinks-preview-1803877917548951.jpg",
+                "size_bytes": 159145,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\google-pixel\\hilight-messaging-feature-preview-1961730711459941.jpg",
+                "size_bytes": 21573,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\hersheys\\creme-bars-15s-1419606686685883.mp4",
+                "size_bytes": 776461,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\hersheys\\creme-bars-6s-1071196952278470.mp4",
+                "size_bytes": 380378,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\ikea\\free-kit-family-context-1336231831609815.jpg",
+                "size_bytes": 26369,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\ikea\\wall-anchoring-dresser-1642332730796213.jpg",
+                "size_bytes": 26081,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\ikea\\wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+                "size_bytes": 26081,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\ikea\\wall-anchoring-general-959169843241535-preview-1881889356124209.jpg",
+                "size_bytes": 23759,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\jbl\\soundgear-sisters-getaway-1148597707925628.mp4",
+                "size_bytes": 2994973,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\jbl\\soundgear-sisters-training-1022795287549995.mp4",
+                "size_bytes": 3775385,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\lindt\\christmas-gifts-delivered-1155160400293009.jpg",
+                "size_bytes": 51600,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\linkedin\\designed-to-work-1117316390974202.jpg",
+                "size_bytes": 31184,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\linkedin\\views-without-conversions-1132163459198338.jpg",
+                "size_bytes": 30936,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\lovable\\tools-that-fit-15s-2671352843267916.mp4",
+                "size_bytes": 253247,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\lovable\\tools-that-fit-35s-1553684446562893.mp4",
+                "size_bytes": 1507262,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\meesho\\first-order-offer-953573607005202.jpg",
+                "size_bytes": 22965,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\meesho\\returning-shopper-offer-1452758810354364.jpg",
+                "size_bytes": 21278,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\new-balance\\holiday-footwear-in-store-29554070647538336.jpg",
+                "size_bytes": 27962,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\nike\\air-monarch-on-and-off-field-1362780035846833.jpg",
+                "size_bytes": 20313,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\nike\\air-monarch-work-3422506447952881.jpg",
+                "size_bytes": 17124,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\nvidia\\ai-factory-build-1713723466935127.jpg",
+                "size_bytes": 49800,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\nvidia\\ai-factory-roi-1124811817134233.jpg",
+                "size_bytes": 56290,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\postman\\api-platform-finserv-guide-4126846444292440.jpg",
+                "size_bytes": 42200,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\postman\\api-platform-guide-908447204974668.jpg",
+                "size_bytes": 41351,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\puma\\app-early-access-1829335934289583.jpg",
+                "size_bytes": 28906,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\puma\\app-exclusive-drops-1080446293931056.jpg",
+                "size_bytes": 21194,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\ramp\\ai-cost-ownership-2699190287187759.jpg",
+                "size_bytes": 22547,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\ramp\\ai-spend-visibility-29895819873336825.jpg",
+                "size_bytes": 23492,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\red-bull\\festive-plans-1-1141689365129194.mp4",
+                "size_bytes": 646494,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\red-bull\\festive-plans-2-4732549503647523.mp4",
+                "size_bytes": 523867,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\renault\\discover-kangoo-28046608111677272.jpg",
+                "size_bytes": 14596,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\renault\\kangoo-electric-test-drive-958576530566999.jpg",
+                "size_bytes": 23901,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\samsung\\fold8-keep-group-chats-1127073049896464.mp4",
+                "size_bytes": 371425,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\samsung\\fold8-quick-share-2640137879781161.mp4",
+                "size_bytes": 397702,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\square\\merchant-payment-setup-1430259711995845.jpg",
+                "size_bytes": 25428,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\square\\stored-card-invoice-workflow-1035355455972728.jpg",
+                "size_bytes": 34345,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\starbucks\\payment-and-rewards-1154833236943632.mp4",
+                "size_bytes": 227914,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\starbucks\\scheduled-pickup-1094349916323568.mp4",
+                "size_bytes": 259367,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\stripe\\get-paid-without-code-956203527035969.mp4",
+                "size_bytes": 456849,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\stripe\\share-a-payment-link-1683921193299585.mp4",
+                "size_bytes": 1441001,
+                "extension": ".mp4"
+            },
+            {
+                "file": "dataset\\media\\target\\airpods-max-product-still-1136690552479592.jpg",
+                "size_bytes": 12123,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\target\\airpods-max-sound-waves-3648227128660176.jpg",
+                "size_bytes": 11723,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\target\\apple-holiday-assortment-1332346628909092.jpg",
+                "size_bytes": 18440,
+                "extension": ".jpg"
+            },
+            {
+                "file": "dataset\\media\\target\\apple-watch-series-12-1413050974101019.jpg",
+                "size_bytes": 21990,
+                "extension": ".jpg"
+            }
+        ]
+    },
+    "problem_statement": {
+        "file": "problem_statement.md",
+        "exists": true,
+        "readable": true,
+        "line_count": 110,
+        "headings": [
+            "# Are the Campaigns Working?",
+            "## What You Need to Build",
+            "### What you can compare",
+            "### When to use an A/B comparison",
+            "### Match the creative to the placement",
+            "### How to use creatives and peer ads",
+            "## Files Provided",
+            "## Input",
+            "## Required Output",
+            "### `output.csv`",
+            "### `evaluation.md` inside `code.zip`",
+            "### Token Usage and Cost Analysis"
+        ],
+        "important_lines": [
+            "It's budget review day at your marketing agency. One ad gets the most clicks. Another brings in more fulfilled orders. The latest results from a third market are still coming in. The clients want to know where their next dollar should go.",
+            "You're helping the agency make that call across **30 client campaigns**. A campaign has several ads, and an ad can have different versions of its copy, image, or video. Each client has a fixed budget, a result to improve, and a limit on a second metric they want to protect. A retailer might want cheaper fulfilled orders while keeping returns at or below 8%. A software company might want more qualified downloads while keeping the cost per download within its limit.",
+            "**Build an agent that recommends which ads to fund, where to run them, and how to split the budget.** It can also recommend a creative edit or a test. Leave unsupported spending unallocated and explain what would change the plan.",
+            "- **Agent.** Build tools to retrieve the client's brief, query performance, and inspect creative details that could change the decision. Where a comparison is relevant, use the available results or propose what to test next. Turn the evidence into a campaign plan.",
+            "- **Evaluator.** Write and run evals for the whole agent. Check what evidence it retrieved, whether its comparisons support its claims, and whether the final decision stayed within the client's limits.",
+            "Use delivery dimensions to decide **where to invest**. Use creative tags to decide **what to keep or test next**. A call to action such as “Order now” is part of the creative. How many people clicked it is a metric. Judge both kinds of comparison against the client’s primary metric and secondary limit.",
+            "### When to use an A/B comparison",
+            "You might compare two openings in the same audience or compare the same ad across two eligible regions. Use an A/B comparison that holds the audience, placement, and offer fixed when you want to isolate a change in the creative. When variants differ in several ways, use the result to compare the full ads. Give a specific element credit only when the comparison isolates it.",
+            "For a language comparison, check both the language of the ad copy and the audience's language setting.",
+            "When the dataset includes a completed comparison, use both arms to explain what changed, how the two metrics moved, and whether the result changes your recommendation. When more evidence would change the decision, recommend a future A/B test. State what you’d compare, what you’d hold fixed, and which result on the primary and secondary metrics would change the plan. Base today’s allocation on the evidence available by `as_of`. The proposed test is a plan for the client to consider later.",
+            "When the request gives test prices, add the cost of both arms and any one-time fees. Compare that estimate to the budget left after the rollout you recommend. If the request gives a date for using the result, include the time needed for both delivery and reporting. The estimate belongs in the proposed comparison. `unallocated_budget_usd` is calculated from the rollout allocations alone.",
+            "Some requests ask which ad can go live and what to test next. Use the campaign records and the creative viewers actually saw to justify where you’d spend the budget. If a detail in the creative changes your decision, cite the exact timestamp, image detail, or line of copy.",
+            "When a completed comparison is relevant, explain what it supports. If you recommend a follow-up test, say what you’d change, what you’d keep fixed, and what result would change your decision.",
+            "If a video shows the product demo late, inspect the relevant segment and consider testing a cut that opens with it. Cite the timestamp in the linked video, the image detail, or the exact line of copy that informed the idea. When the request depends on which portion played, include the window’s bounds. Video segment timestamps are measured from the start of the linked original video. Segment engagement can help you choose what to test. Use qualifying outcomes from the comparison to decide whether to fund the change.",
+            "| [`sample_output.csv`](dataset/sample_output.csv) | One worked plan per sample question, using the `output.csv` columns |",
+            "| [`output.csv`](dataset/output.csv) | Submission header |",
+            "| [Campaign briefs](dataset/campaign_briefs/) | Campaign goal, target audience, qualifying outcome, budget and deadline |",
+            "| [`secondary_reports.sqlite`](dataset/secondary_reports.sqlite) | Client and peer secondary metrics with underlying counts and review windows |",
+            "| [`ab_tests.sqlite`](dataset/ab_tests.sqlite) | Completed comparison designs and the delivery records assigned to each arm |",
+            "Write one plan per row in `marketing_requests.csv`. Use `case_id` to find the case scopes, `scope_id` to find their deliveries, and `campaign_id` to find the shared brief.",
+            "## Required Output",
+            "### `output.csv`",
+            "| `case_id` | The ID of the scored request in `marketing_requests.csv`. |",
+            "| `unallocated_budget_usd` | The budget left after the recommended allocations. |",
+            "| `decision_metrics_json` | The primary and secondary metrics that support the plan, including their status and the secondary limit check. |",
+            "| `creative_recommendations_json` | What to keep, edit, or make, with the creative element and the evidence behind the recommendation. |",
+            "| `comparisons_json` | Completed test findings or proposed A/B designs. State the arms, what changes, and what stays fixed. |",
+            "| `evidence_refs_json` | Source IDs for the reports, comparisons, or creatives used, with a note on what each source supports. |",
+            "| `rationale` | A brief explanation of how the plan fits the client's goal, budget, and secondary metric limit. |",
+            "### `evaluation.md` inside `code.zip`",
+            "Write & run the evaluator on your agent for the provided marketing requests. Use the sample requests and worked plans to develop your checks. Review each case from evidence retrieval to the recommendation:",
+            "- **Evidence.** Did the agent retrieve the relevant brief and records from the correct scope and use the evidence available at the cutoff?",
+            "- **Reasoning.** Are the metrics calculated from the right records? Do the creative claims follow from the evidence? Where the agent proposes a test, does the design answer the client's question and address cost and timing when specified?",
+            "- **Decision.** Does the final plan follow the client's objective and respect eligibility, budget, and the secondary metric limit?",
+            "In `evaluation/evaluation.md`, give one verdict per scored `case_id`.",
+            "Include a single token usage report at `evaluation/usage_report.md` inside `code.zip`. Use the final full-dataset run that produced your submitted `output.csv`.",
+            "You’re encouraged to improve evidence retrieval, multimodal interpretation, reconstruction of budgets and spend limits, plan generation, deterministic verification, batching, caching, and token efficiency."
+        ],
+        "error": null
+    },
+    "output_template": {
+        "file": "dataset\\output.csv",
+        "type": "CSV",
+        "readable": true,
+        "rows": 0,
+        "columns": [
+            "case_id",
+            "allocations_json",
+            "unallocated_budget_usd",
+            "decision_metrics_json",
+            "creative_recommendations_json",
+            "comparisons_json",
+            "evidence_refs_json",
+            "rationale"
+        ],
+        "sample_rows": [],
+        "error": null,
+        "purpose": "Official output template"
+    },
+    "other_files": [
+        {
+            "file": "dataset\\campaign_briefs\\amazon.md",
+            "size_bytes": 656,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\amul.md",
+            "size_bytes": 657,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\apple.md",
+            "size_bytes": 722,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\att.md",
+            "size_bytes": 1102,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\barnes-and-noble.md",
+            "size_bytes": 829,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\bose.md",
+            "size_bytes": 726,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\cadbury.md",
+            "size_bytes": 1076,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\chagee.md",
+            "size_bytes": 696,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\cursor.md",
+            "size_bytes": 718,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\dailyobjects.md",
+            "size_bytes": 702,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\draftkings.md",
+            "size_bytes": 688,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\fanout.md",
+            "size_bytes": 722,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\flipkart.md",
+            "size_bytes": 674,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\github.md",
+            "size_bytes": 773,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\hersheys.md",
+            "size_bytes": 713,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\ikea.md",
+            "size_bytes": 665,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\jbl.md",
+            "size_bytes": 641,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\linkedin.md",
+            "size_bytes": 699,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\lovable.md",
+            "size_bytes": 679,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\nike.md",
+            "size_bytes": 672,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\nvidia.md",
+            "size_bytes": 707,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\postman.md",
+            "size_bytes": 1028,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\puma.md",
+            "size_bytes": 701,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\ramp.md",
+            "size_bytes": 752,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\red-bull.md",
+            "size_bytes": 657,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\renault.md",
+            "size_bytes": 680,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\samsung.md",
+            "size_bytes": 768,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\starbucks.md",
+            "size_bytes": 1101,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\stripe.md",
+            "size_bytes": 711,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\campaign_briefs\\target.md",
+            "size_bytes": 925,
+            "extension": ".md"
+        },
+        {
+            "file": "dataset\\media\\amazon\\grocery-feeding-a-household-1075967455322605.mp4",
+            "size_bytes": 396607,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\amazon\\grocery-fiber-staples-1651592216504856.mp4",
+            "size_bytes": 366430,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\amul\\nashik-scooping-parlour-1931441694681199.jpg",
+            "size_bytes": 43232,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\amul\\parbhani-parlour-1705825387657865.jpg",
+            "size_bytes": 60292,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\anker-soundcore\\aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg",
+            "size_bytes": 77247,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\anker-soundcore\\aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg",
+            "size_bytes": 77587,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\apple\\android-trade-in-1059952120380116.jpg",
+            "size_bytes": 15238,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\apple\\iphone-trade-in-1446205074020714.jpg",
+            "size_bytes": 15217,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\att\\bring-your-phone-still-1448495016928983.jpg",
+            "size_bytes": 31201,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\att\\bring-your-phone-video-1001434886017838.mp4",
+            "size_bytes": 224529,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\barnes-and-noble\\calico-critters-country-home-1589523562945412.mp4",
+            "size_bytes": 953376,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\barnes-and-noble\\calico-critters-cozy-cottage-1540755104503237.mp4",
+            "size_bytes": 523062,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\best-buy\\garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+            "size_bytes": 43953,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\bose\\coastal-quietcomfort-headphones-4530401040552792.mp4",
+            "size_bytes": 509367,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\bose\\coastal-sport-open-earbuds-2400310990780695.jpg",
+            "size_bytes": 40986,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\cadbury\\secret-santa-jeff-15s-1869056634436699.mp4",
+            "size_bytes": 429478,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\cadbury\\secret-santa-jeff-6s-1654608049659933.mp4",
+            "size_bytes": 189048,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\cadbury\\secret-santa-shushing-santa-10s-4489686971290814.mp4",
+            "size_bytes": 200522,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\chagee\\tiramisu-teas-1-1714832280077078-01.jpg",
+            "size_bytes": 34507,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\chagee\\tiramisu-teas-1-1714832280077078-02.jpg",
+            "size_bytes": 35060,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\chagee\\tiramisu-teas-1-1714832280077078-03.jpg",
+            "size_bytes": 37917,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\chagee\\tiramisu-teas-2-1891550318706123-01.jpg",
+            "size_bytes": 34507,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\chagee\\tiramisu-teas-2-1891550318706123-02.jpg",
+            "size_bytes": 35060,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\chagee\\tiramisu-teas-2-1891550318706123-03.jpg",
+            "size_bytes": 37917,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\cursor\\demo-first-review-1533986461599660.mp4",
+            "size_bytes": 464381,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\cursor\\review-agent-work-faster-1594766782215046.mp4",
+            "size_bytes": 705324,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\dailyobjects\\stack-leatherette-camera-control-1737526587462512.mp4",
+            "size_bytes": 1734667,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\dailyobjects\\stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+            "size_bytes": 26259,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\dailyobjects\\stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+            "size_bytes": 25499,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\dailyobjects\\stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+            "size_bytes": 24195,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\dailyobjects\\stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+            "size_bytes": 26224,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\dailyobjects\\stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+            "size_bytes": 26504,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\dailyobjects\\stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+            "size_bytes": 19445,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\dailyobjects\\stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+            "size_bytes": 21824,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\dailyobjects\\stack-leatherette-fit-and-finish-2566306807184176-08.jpg",
+            "size_bytes": 20382,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\draftkings\\battle-royale-app-1697032385453118.jpg",
+            "size_bytes": 28951,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\draftkings\\football-season-app-1321092556798997.jpg",
+            "size_bytes": 27870,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\dunkin\\app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+            "size_bytes": 183713,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\flipkart\\apparel-first-order-2747340085716616.jpg",
+            "size_bytes": 15465,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\flipkart\\pet-accessory-first-order-4829636330599991.jpg",
+            "size_bytes": 26143,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\ford-pro-uk\\e-transit-custom-grant-1446723580690528.jpg",
+            "size_bytes": 54739,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\ford-pro-uk\\ranger-72-hour-test-drive-1346224535237521.jpg",
+            "size_bytes": 25198,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\github\\automate-release-notes-1123269653856922.mp4",
+            "size_bytes": 206824,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\github\\one-patch-every-repo-1029248403561261.mp4",
+            "size_bytes": 369800,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\gong-cha-vietnam\\mint-series-drinks-preview-1803877917548951.jpg",
+            "size_bytes": 159145,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\google-pixel\\hilight-messaging-feature-preview-1961730711459941.jpg",
+            "size_bytes": 21573,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\hersheys\\creme-bars-15s-1419606686685883.mp4",
+            "size_bytes": 776461,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\hersheys\\creme-bars-6s-1071196952278470.mp4",
+            "size_bytes": 380378,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\ikea\\free-kit-family-context-1336231831609815.jpg",
+            "size_bytes": 26369,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\ikea\\wall-anchoring-dresser-1642332730796213.jpg",
+            "size_bytes": 26081,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\ikea\\wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+            "size_bytes": 26081,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\ikea\\wall-anchoring-general-959169843241535-preview-1881889356124209.jpg",
+            "size_bytes": 23759,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\jbl\\soundgear-sisters-getaway-1148597707925628.mp4",
+            "size_bytes": 2994973,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\jbl\\soundgear-sisters-training-1022795287549995.mp4",
+            "size_bytes": 3775385,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\lindt\\christmas-gifts-delivered-1155160400293009.jpg",
+            "size_bytes": 51600,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\linkedin\\designed-to-work-1117316390974202.jpg",
+            "size_bytes": 31184,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\linkedin\\views-without-conversions-1132163459198338.jpg",
+            "size_bytes": 30936,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\lovable\\tools-that-fit-15s-2671352843267916.mp4",
+            "size_bytes": 253247,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\lovable\\tools-that-fit-35s-1553684446562893.mp4",
+            "size_bytes": 1507262,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\meesho\\first-order-offer-953573607005202.jpg",
+            "size_bytes": 22965,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\meesho\\returning-shopper-offer-1452758810354364.jpg",
+            "size_bytes": 21278,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\new-balance\\holiday-footwear-in-store-29554070647538336.jpg",
+            "size_bytes": 27962,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\nike\\air-monarch-on-and-off-field-1362780035846833.jpg",
+            "size_bytes": 20313,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\nike\\air-monarch-work-3422506447952881.jpg",
+            "size_bytes": 17124,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\nvidia\\ai-factory-build-1713723466935127.jpg",
+            "size_bytes": 49800,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\nvidia\\ai-factory-roi-1124811817134233.jpg",
+            "size_bytes": 56290,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\postman\\api-platform-finserv-guide-4126846444292440.jpg",
+            "size_bytes": 42200,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\postman\\api-platform-guide-908447204974668.jpg",
+            "size_bytes": 41351,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\puma\\app-early-access-1829335934289583.jpg",
+            "size_bytes": 28906,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\puma\\app-exclusive-drops-1080446293931056.jpg",
+            "size_bytes": 21194,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\ramp\\ai-cost-ownership-2699190287187759.jpg",
+            "size_bytes": 22547,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\ramp\\ai-spend-visibility-29895819873336825.jpg",
+            "size_bytes": 23492,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\red-bull\\festive-plans-1-1141689365129194.mp4",
+            "size_bytes": 646494,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\red-bull\\festive-plans-2-4732549503647523.mp4",
+            "size_bytes": 523867,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\renault\\discover-kangoo-28046608111677272.jpg",
+            "size_bytes": 14596,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\renault\\kangoo-electric-test-drive-958576530566999.jpg",
+            "size_bytes": 23901,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\samsung\\fold8-keep-group-chats-1127073049896464.mp4",
+            "size_bytes": 371425,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\samsung\\fold8-quick-share-2640137879781161.mp4",
+            "size_bytes": 397702,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\square\\merchant-payment-setup-1430259711995845.jpg",
+            "size_bytes": 25428,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\square\\stored-card-invoice-workflow-1035355455972728.jpg",
+            "size_bytes": 34345,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\starbucks\\payment-and-rewards-1154833236943632.mp4",
+            "size_bytes": 227914,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\starbucks\\scheduled-pickup-1094349916323568.mp4",
+            "size_bytes": 259367,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\stripe\\get-paid-without-code-956203527035969.mp4",
+            "size_bytes": 456849,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\stripe\\share-a-payment-link-1683921193299585.mp4",
+            "size_bytes": 1441001,
+            "extension": ".mp4"
+        },
+        {
+            "file": "dataset\\media\\target\\airpods-max-product-still-1136690552479592.jpg",
+            "size_bytes": 12123,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\target\\airpods-max-sound-waves-3648227128660176.jpg",
+            "size_bytes": 11723,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\target\\apple-holiday-assortment-1332346628909092.jpg",
+            "size_bytes": 18440,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\media\\target\\apple-watch-series-12-1413050974101019.jpg",
+            "size_bytes": 21990,
+            "extension": ".jpg"
+        },
+        {
+            "file": "dataset\\output_json.md",
+            "size_bytes": 4568,
+            "extension": ".md"
+        }
+    ],
+    "summary": {
+        "csv_file_count": 4,
+        "sqlite_database_count": 8,
+        "sqlite_table_count": 8,
+        "total_csv_rows_across_files": 574,
+        "media_file_count": 88,
+        "other_file_count": 119,
+        "problem_statement_readable": true
+    }
+}

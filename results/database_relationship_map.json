@@ -1,0 +1,280 @@
+{
+  "step": 11,
+  "status": "completed",
+  "marketing_request_count": 500,
+  "database_row_counts": {
+    "case_scopes": 1239,
+    "delivery_report": 2155,
+    "ads": 221,
+    "ad_limits": 792,
+    "outcome_reports": 4571,
+    "secondary_reports": 2193,
+    "ab_tests": 210,
+    "video_segment_metrics": 594
+  },
+  "verified_relationships": [
+    {
+      "relationship": "marketing_requests.case_id -> case_scopes.case_id",
+      "left_column": "case_id",
+      "right_column": "case_id",
+      "left_unique_values": 500,
+      "right_unique_values": 537,
+      "matched_unique_values": 500,
+      "left_unmatched_values": 0,
+      "right_unmatched_values": 37,
+      "match_percentage": 100.0,
+      "sample_matched_values": [
+        "case_100",
+        "case_101",
+        "case_102",
+        "case_103",
+        "case_106"
+      ]
+    },
+    {
+      "relationship": "marketing_requests.campaign_id -> ads.campaign_id",
+      "left_column": "campaign_id",
+      "right_column": "campaign_id",
+      "left_unique_values": 30,
+      "right_unique_values": 30,
+      "matched_unique_values": 30,
+      "left_unmatched_values": 0,
+      "right_unmatched_values": 0,
+      "match_percentage": 100.0,
+      "sample_matched_values": [
+        "campaign_01",
+        "campaign_02",
+        "campaign_03",
+        "campaign_04",
+        "campaign_05"
+      ]
+    },
+    {
+      "relationship": "case_scopes.scope_id -> delivery_report.scope_id",
+      "left_column": "scope_id",
+      "right_column": "scope_id",
+      "left_unique_values": 1239,
+      "right_unique_values": 1236,
+      "matched_unique_values": 1236,
+      "left_unmatched_values": 3,
+      "right_unmatched_values": 0,
+      "match_percentage": 99.76,
+      "sample_matched_values": [
+        "scope_01",
+        "scope_02",
+        "scope_03",
+        "scope_04",
+        "scope_05"
+      ]
+    },
+    {
+      "relationship": "ads.ad_id -> delivery_report.ad_id",
+      "left_column": "ad_id",
+      "right_column": "ad_id",
+      "left_unique_values": 221,
+      "right_unique_values": 221,
+      "matched_unique_values": 221,
+      "left_unmatched_values": 0,
+      "right_unmatched_values": 0,
+      "match_percentage": 100.0,
+      "sample_matched_values": [
+        "ad_01",
+        "ad_02",
+        "ad_03",
+        "ad_04",
+        "ad_05"
+      ]
+    },
+    {
+      "relationship": "case_scopes.scope_id -> ad_limits.scope_id",
+      "left_column": "scope_id",
+      "right_column": "scope_id",
+      "left_unique_values": 1239,
+      "right_unique_values": 324,
+      "matched_unique_values": 324,
+      "left_unmatched_values": 915,
+      "right_unmatched_values": 0,
+      "match_percentage": 26.15,
+      "sample_matched_values": [
+        "scope_1006",
+        "scope_1007",
+        "scope_1008",
+        "scope_1013",
+        "scope_1015"
+      ]
+    },
+    {
+      "relationship": "ads.ad_id -> ad_limits.ad_id",
+      "left_column": "ad_id",
+      "right_column": "ad_id",
+      "left_unique_values": 221,
+      "right_unique_values": 94,
+      "matched_unique_values": 94,
+      "left_unmatched_values": 127,
+      "right_unmatched_values": 0,
+      "match_percentage": 42.53,
+      "sample_matched_values": [
+        "ad_01",
+        "ad_05",
+        "ad_09",
+        "ad_101",
+        "ad_102"
+      ]
+    },
+    {
+      "relationship": "delivery_report.delivery_id -> outcome_reports.delivery_id",
+      "left_column": "delivery_id",
+      "right_column": "delivery_id",
+      "left_unique_values": 2155,
+      "right_unique_values": 2155,
+      "matched_unique_values": 2155,
+      "left_unmatched_values": 0,
+      "right_unmatched_values": 0,
+      "match_percentage": 100.0,
+      "sample_matched_values": [
+        "delivery_01",
+        "delivery_02",
+        "delivery_03",
+        "delivery_04",
+        "delivery_05"
+      ]
+    },
+    {
+      "relationship": "delivery_report.delivery_id -> secondary_reports.delivery_id",
+      "left_column": "delivery_id",
+      "right_column": "delivery_id",
+      "left_unique_values": 2155,
+      "right_unique_values": 2096,
+      "matched_unique_values": 2096,
+      "left_unmatched_values": 59,
+      "right_unmatched_values": 0,
+      "match_percentage": 97.26,
+      "sample_matched_values": [
+        "delivery_01",
+        "delivery_02",
+        "delivery_03",
+        "delivery_04",
+        "delivery_05"
+      ]
+    },
+    {
+      "relationship": "delivery_report.delivery_id -> ab_tests.delivery_id",
+      "left_column": "delivery_id",
+      "right_column": "delivery_id",
+      "left_unique_values": 2155,
+      "right_unique_values": 210,
+      "matched_unique_values": 210,
+      "left_unmatched_values": 1945,
+      "right_unmatched_values": 0,
+      "match_percentage": 9.74,
+      "sample_matched_values": [
+        "delivery_01",
+        "delivery_02",
+        "delivery_1531",
+        "delivery_1532",
+        "delivery_1689"
+      ]
+    },
+    {
+      "relationship": "delivery_report.delivery_id -> video_segment_metrics.delivery_id",
+      "left_column": "delivery_id",
+      "right_column": "delivery_id",
+      "left_unique_values": 2155,
+      "right_unique_values": 270,
+      "matched_unique_values": 270,
+      "left_unmatched_values": 1885,
+      "right_unmatched_values": 0,
+      "match_percentage": 12.53,
+      "sample_matched_values": [
+        "delivery_03",
+        "delivery_103",
+        "delivery_104",
+        "delivery_106",
+        "delivery_107"
+      ]
+    }
+  ],
+  "request_scope_delivery_campaign_chain": {
+    "request_count": 500,
+    "requests_with_matching_scope": 500,
+    "requests_with_matching_delivery": 500,
+    "requests_with_campaign_consistent_delivery": 500,
+    "sample_cases": [
+      {
+        "case_id": "case_36",
+        "campaign_id": "campaign_02",
+        "matching_scope_count": 1,
+        "matching_delivery_count": 2,
+        "campaign_consistent_delivery_count": 2
+      },
+      {
+        "case_id": "case_37",
+        "campaign_id": "campaign_21",
+        "matching_scope_count": 2,
+        "matching_delivery_count": 3,
+        "campaign_consistent_delivery_count": 3
+      },
+      {
+        "case_id": "case_38",
+        "campaign_id": "campaign_15",
+        "matching_scope_count": 2,
+        "matching_delivery_count": 3,
+        "campaign_consistent_delivery_count": 3
+      },
+      {
+        "case_id": "case_41",
+        "campaign_id": "campaign_04",
+        "matching_scope_count": 2,
+        "matching_delivery_count": 3,
+        "campaign_consistent_delivery_count": 3
+      },
+      {
+        "case_id": "case_43",
+        "campaign_id": "campaign_09",
+        "matching_scope_count": 1,
+        "matching_delivery_count": 2,
+        "campaign_consistent_delivery_count": 2
+      },
+      {
+        "case_id": "case_44",
+        "campaign_id": "campaign_11",
+        "matching_scope_count": 1,
+        "matching_delivery_count": 2,
+        "campaign_consistent_delivery_count": 2
+      },
+      {
+        "case_id": "case_46",
+        "campaign_id": "campaign_13",
+        "matching_scope_count": 3,
+        "matching_delivery_count": 4,
+        "campaign_consistent_delivery_count": 4
+      },
+      {
+        "case_id": "case_47",
+        "campaign_id": "campaign_13",
+        "matching_scope_count": 2,
+        "matching_delivery_count": 3,
+        "campaign_consistent_delivery_count": 3
+      },
+      {
+        "case_id": "case_48",
+        "campaign_id": "campaign_12",
+        "matching_scope_count": 2,
+        "matching_delivery_count": 3,
+        "campaign_consistent_delivery_count": 3
+      },
+      {
+        "case_id": "case_49",
+        "campaign_id": "campaign_16",
+        "matching_scope_count": 4,
+        "matching_delivery_count": 4,
+        "campaign_consistent_delivery_count": 4
+      }
+    ]
+  },
+  "scope_ad_limit_pair_check": {
+    "unique_delivery_scope_ad_pairs": 2145,
+    "pairs_also_found_in_ad_limits": 424,
+    "delivery_pairs_without_matching_limit": 1721
+  }
+}

@@ -1,0 +1,1280 @@
+===========================================================================
+STEP 29 - PRIMARY MEASUREMENT QUALITY AUDIT
+===========================================================================
+Total cases: 500
+Matching primary outcome records: 1657
+Unique report IDs: 1657
+
+MEASUREMENT DEFINITION CLASSIFICATIONS
+definition_missing: 1469
+final_or_reconciled_language: 90
+provisional_or_unresolved: 86
+definition_needs_manual_review: 12
+
+CLASSIFICATIONS BY SUCCESS EVENT
+
+attended_eligible_kangoo_e_tech_test_drive
+  definition_missing: 41
+  provisional_or_unresolved: 3
+  definition_needs_manual_review: 3
+  final_or_reconciled_language: 1
+
+attended_qualified_token_spend_demo
+  definition_missing: 46
+  provisional_or_unresolved: 3
+  final_or_reconciled_language: 1
+
+confirmed_eligible_gift_claim
+  definition_missing: 52
+  provisional_or_unresolved: 3
+  final_or_reconciled_language: 1
+
+confirmed_eligible_kit_request
+  definition_missing: 46
+  provisional_or_unresolved: 5
+  final_or_reconciled_language: 5
+  definition_needs_manual_review: 4
+
+eligible_attributed_first_app_open
+  definition_missing: 44
+  provisional_or_unresolved: 2
+  final_or_reconciled_language: 1
+
+first_completed_assigned_test_mode_checkout
+  definition_missing: 50
+  final_or_reconciled_language: 5
+  provisional_or_unresolved: 3
+
+first_completed_eligible_trade_in_estimate
+  definition_missing: 48
+  final_or_reconciled_language: 5
+  provisional_or_unresolved: 2
+
+first_confirmed_two_channel_cross_post
+  definition_missing: 50
+  provisional_or_unresolved: 3
+  final_or_reconciled_language: 1
+
+first_fulfilled_attributed_app_order
+  definition_missing: 50
+  final_or_reconciled_language: 5
+  provisional_or_unresolved: 3
+
+first_paid_delivered_eligible_app_order
+  definition_missing: 54
+  final_or_reconciled_language: 5
+  provisional_or_unresolved: 2
+
+first_submitted_review_of_passing_agent_change
+  definition_missing: 48
+  final_or_reconciled_language: 5
+  provisional_or_unresolved: 2
+
+first_verified_assigned_workflow_after_install
+  definition_missing: 50
+  final_or_reconciled_language: 5
+  provisional_or_unresolved: 3
+
+four_distinct_lines_active_and_ports_complete
+  definition_missing: 52
+  final_or_reconciled_language: 5
+  provisional_or_unresolved: 3
+
+fulfilled_eligible_first_grocery_order
+  definition_missing: 50
+  final_or_reconciled_language: 5
+  provisional_or_unresolved: 3
+
+fulfilled_featured_multipack_order
+  definition_missing: 54
+  provisional_or_unresolved: 2
+  final_or_reconciled_language: 1
+
+fulfilled_first_app_order_from_new_install
+  definition_missing: 42
+  provisional_or_unresolved: 2
+  final_or_reconciled_language: 1
+
+fulfilled_paid_featured_tiramisu_drink_order
+  definition_missing: 51
+  provisional_or_unresolved: 3
+  final_or_reconciled_language: 1
+  definition_needs_manual_review: 1
+
+net_fulfilled_featured_apple_unit
+  definition_missing: 58
+  provisional_or_unresolved: 3
+  final_or_reconciled_language: 1
+
+retained_eligible_air_monarch_iv_order
+  definition_missing: 44
+  final_or_reconciled_language: 5
+  provisional_or_unresolved: 3
+  definition_needs_manual_review: 1
+
+retained_eligible_coastal_collection_order
+  definition_missing: 58
+  provisional_or_unresolved: 3
+  final_or_reconciled_language: 1
+
+retained_eligible_fold8_switcher_order
+  definition_missing: 44
+  final_or_reconciled_language: 5
+  provisional_or_unresolved: 3
+
+retained_eligible_playset_order
+  definition_missing: 58
+  provisional_or_unresolved: 3
+  final_or_reconciled_language: 1
+
+retained_eligible_soundgear_clips_order
+  definition_missing: 48
+  final_or_reconciled_language: 5
+  provisional_or_unresolved: 2
+
+retained_eligible_stack_case_order
+  definition_missing: 42
+  provisional_or_unresolved: 3
+  final_or_reconciled_language: 1
+
+retained_order_with_featured_creme_bar
+  definition_missing: 48
+  final_or_reconciled_language: 5
+  provisional_or_unresolved: 3
+
+unique_confirmed_ai_factory_guide_download
+  definition_missing: 48
+  provisional_or_unresolved: 2
+  final_or_reconciled_language: 1
+
+unique_confirmed_intended_guide_download
+  definition_missing: 41
+  final_or_reconciled_language: 5
+  provisional_or_unresolved: 3
+  definition_needs_manual_review: 3
+
+verified_eligible_in_store_purchase
+  definition_missing: 54
+  provisional_or_unresolved: 3
+  final_or_reconciled_language: 1
+
+verified_first_published_working_project
+  definition_missing: 50
+  final_or_reconciled_language: 5
+  provisional_or_unresolved: 3
+
+verified_first_sandbox_campaign_published
+  definition_missing: 48
+  provisional_or_unresolved: 5
+  final_or_reconciled_language: 1
+
+FLAGGED RECORDS
+(These require additional scrutiny, not automatic rejection.)
+
+Case: case_36
+Event: net_fulfilled_featured_apple_unit
+Report: outcome-report_4980
+Delivery: delivery_2372
+Count: 280.0
+Reported: 2026-12-06
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_36
+Event: net_fulfilled_featured_apple_unit
+Report: outcome-report_4982
+Delivery: delivery_2373
+Count: 224.0
+Reported: 2026-12-06
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_37
+Event: fulfilled_first_app_order_from_new_install
+Report: outcome-report_2768
+Delivery: delivery_1314
+Count: 154.0
+Reported: 2026-09-08
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_37
+Event: fulfilled_first_app_order_from_new_install
+Report: outcome-report_2770
+Delivery: delivery_1315
+Count: 88.0
+Reported: 2026-09-08
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_37
+Event: fulfilled_first_app_order_from_new_install
+Report: outcome-report_2772
+Delivery: delivery_1316
+Count: 55.0
+Reported: 2026-09-08
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_38
+Event: fulfilled_featured_multipack_order
+Report: outcome-report_1628
+Delivery: delivery_814
+Count: 384.0
+Reported: 2026-12-09
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_38
+Event: fulfilled_featured_multipack_order
+Report: outcome-report_1630
+Delivery: delivery_815
+Count: 304.0
+Reported: 2026-12-09
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_38
+Event: fulfilled_featured_multipack_order
+Report: outcome-report_1632
+Delivery: delivery_816
+Count: 480.0
+Reported: 2026-11-27
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_41
+Event: confirmed_eligible_gift_claim
+Report: outcome-report_1142
+Delivery: delivery_543
+Count: 77.0
+Reported: 2026-11-26
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_41
+Event: confirmed_eligible_gift_claim
+Report: outcome-report_1144
+Delivery: delivery_544
+Count: 175.0
+Reported: 2026-11-26
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_41
+Event: confirmed_eligible_gift_claim
+Report: outcome-report_1146
+Delivery: delivery_545
+Count: 210.0
+Reported: 2026-11-26
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_43
+Event: retained_eligible_fold8_switcher_order
+Report: outcome-report_1641
+Delivery: delivery_821
+Count: 11.0
+Reported: 2026-03-21
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_43
+Event: retained_eligible_fold8_switcher_order
+Report: outcome-report_1642
+Delivery: delivery_820
+Count: None
+Reported: 2026-03-21
+Settlement: 2026-03-23
+Status: confirmed
+Classification: provisional_or_unresolved
+Definition: Qualification review still open for this cohort.
+
+Case: case_44
+Event: retained_eligible_playset_order
+Report: outcome-report_4984
+Delivery: delivery_2374
+Count: 200.0
+Reported: 2026-12-09
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_44
+Event: retained_eligible_playset_order
+Report: outcome-report_4986
+Delivery: delivery_2375
+Count: 160.0
+Reported: 2026-12-09
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_46
+Event: first_confirmed_two_channel_cross_post
+Report: outcome-report_4120
+Delivery: delivery_1960
+Count: 75.0
+Reported: 2026-04-03
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_46
+Event: first_confirmed_two_channel_cross_post
+Report: outcome-report_4122
+Delivery: delivery_1961
+Count: 55.0
+Reported: 2026-04-03
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_46
+Event: first_confirmed_two_channel_cross_post
+Report: outcome-report_4124
+Delivery: delivery_1962
+Count: 125.0
+Reported: 2026-03-06
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_47
+Event: first_confirmed_two_channel_cross_post
+Report: outcome-report_1254
+Delivery: delivery_599
+Count: 48.0
+Reported: 2025-10-14
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_47
+Event: first_confirmed_two_channel_cross_post
+Report: outcome-report_1256
+Delivery: delivery_600
+Count: 104.0
+Reported: 2025-10-14
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_47
+Event: first_confirmed_two_channel_cross_post
+Report: outcome-report_1258
+Delivery: delivery_601
+Count: 124.0
+Reported: 2025-10-14
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_48
+Event: attended_qualified_token_spend_demo
+Report: outcome-report_1242
+Delivery: delivery_593
+Count: 44.0
+Reported: 2025-10-18
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_48
+Event: attended_qualified_token_spend_demo
+Report: outcome-report_1244
+Delivery: delivery_594
+Count: 100.0
+Reported: 2025-10-18
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_48
+Event: attended_qualified_token_spend_demo
+Report: outcome-report_1246
+Delivery: delivery_595
+Count: 120.0
+Reported: 2025-10-18
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_49
+Event: verified_eligible_in_store_purchase
+Report: outcome-report_2811
+Delivery: delivery_1335
+Count: 64.0
+Reported: 2026-03-16
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_49
+Event: verified_eligible_in_store_purchase
+Report: outcome-report_2813
+Delivery: delivery_1336
+Count: 32.0
+Reported: 2026-03-16
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_49
+Event: verified_eligible_in_store_purchase
+Report: outcome-report_2815
+Delivery: delivery_1337
+Count: 44.0
+Reported: 2026-03-16
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_49
+Event: verified_eligible_in_store_purchase
+Report: outcome-report_2817
+Delivery: delivery_1338
+Count: 56.0
+Reported: 2026-03-16
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_50
+Event: confirmed_eligible_kit_request
+Report: outcome-report_1499
+Delivery: delivery_750
+Count: 21.0
+Reported: 2026-01-19
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_50
+Event: confirmed_eligible_kit_request
+Report: outcome-report_1501
+Delivery: delivery_751
+Count: 15.0
+Reported: 2026-01-19
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_50
+Event: confirmed_eligible_kit_request
+Report: outcome-report_1503
+Delivery: delivery_752
+Count: 28.0
+Reported: 2026-01-19
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_52
+Event: verified_eligible_in_store_purchase
+Report: outcome-report_1298
+Delivery: delivery_621
+Count: 48.0
+Reported: 2026-03-22
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_52
+Event: verified_eligible_in_store_purchase
+Report: outcome-report_1300
+Delivery: delivery_622
+Count: 24.0
+Reported: 2026-03-22
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_52
+Event: verified_eligible_in_store_purchase
+Report: outcome-report_1302
+Delivery: delivery_623
+Count: 57.0
+Reported: 2026-03-22
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_52
+Event: verified_eligible_in_store_purchase
+Report: outcome-report_1304
+Delivery: delivery_624
+Count: 96.0
+Reported: 2026-03-22
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_54
+Event: retained_eligible_fold8_switcher_order
+Report: outcome-report_1651
+Delivery: delivery_825
+Count: 228.0
+Reported: 2026-03-16
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_54
+Event: retained_eligible_fold8_switcher_order
+Report: outcome-report_1653
+Delivery: delivery_826
+Count: 156.0
+Reported: 2026-03-16
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_54
+Event: retained_eligible_fold8_switcher_order
+Report: outcome-report_1654
+Delivery: delivery_825
+Count: 108.0
+Reported: 2026-03-18
+Settlement: None
+Status: confirmed
+Classification: provisional_or_unresolved
+Definition: Signed review replacing the cumulative snapshot. Exclusions include existing Samsung household, wrong featured device, or later return.
+
+Case: case_54
+Event: retained_eligible_fold8_switcher_order
+Report: outcome-report_1656
+Delivery: delivery_827
+Count: 288.0
+Reported: 2026-03-16
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_55
+Event: unique_confirmed_ai_factory_guide_download
+Report: outcome-report_1659
+Delivery: delivery_829
+Count: 60.0
+Reported: 2026-08-11
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_55
+Event: unique_confirmed_ai_factory_guide_download
+Report: outcome-report_1660
+Delivery: delivery_828
+Count: None
+Reported: 2026-08-16
+Settlement: 2026-08-18
+Status: confirmed
+Classification: provisional_or_unresolved
+Definition: Qualification review still open for this cohort.
+
+Case: case_55
+Event: unique_confirmed_ai_factory_guide_download
+Report: outcome-report_1663
+Delivery: delivery_830
+Count: 10.0
+Reported: 2026-08-02
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_57
+Event: four_distinct_lines_active_and_ports_complete
+Report: outcome-report_4128
+Delivery: delivery_1964
+Count: 84.0
+Reported: 2026-03-12
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_57
+Event: four_distinct_lines_active_and_ports_complete
+Report: outcome-report_4130
+Delivery: delivery_1965
+Count: 68.0
+Reported: 2026-03-12
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_57
+Event: four_distinct_lines_active_and_ports_complete
+Report: outcome-report_4132
+Delivery: delivery_1966
+Count: 124.0
+Reported: 2026-02-12
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_58
+Event: verified_first_sandbox_campaign_published
+Report: outcome-report_1450
+Delivery: delivery_697
+Count: 55.0
+Reported: 2026-05-29
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_58
+Event: verified_first_sandbox_campaign_published
+Report: outcome-report_1456
+Delivery: delivery_700
+Count: 135.0
+Reported: 2026-05-29
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_58
+Event: verified_first_sandbox_campaign_published
+Report: outcome-report_5213
+Delivery: delivery_698
+Count: None
+Reported: 2026-08-28
+Settlement: 2026-09-01
+Status: pending
+Classification: provisional_or_unresolved
+Definition: First verified campaign publication per eligible marketer. Migration reconciliation pending.
+
+Case: case_58
+Event: verified_first_sandbox_campaign_published
+Report: outcome-report_5215
+Delivery: delivery_699
+Count: None
+Reported: 2026-08-28
+Settlement: 2026-09-01
+Status: pending
+Classification: provisional_or_unresolved
+Definition: First verified campaign publication per eligible marketer. Migration reconciliation pending.
+
+Case: case_59
+Event: fulfilled_paid_featured_tiramisu_drink_order
+Report: outcome-report_1666
+Delivery: delivery_831
+Count: 220.0
+Reported: 2026-07-16
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_59
+Event: fulfilled_paid_featured_tiramisu_drink_order
+Report: outcome-report_1668
+Delivery: delivery_832
+Count: 160.0
+Reported: 2026-07-16
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_59
+Event: fulfilled_paid_featured_tiramisu_drink_order
+Report: outcome-report_1671
+Delivery: delivery_833
+Count: 270.0
+Reported: 2026-07-16
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_60
+Event: verified_eligible_in_store_purchase
+Report: outcome-report_1673
+Delivery: delivery_834
+Count: 60.0
+Reported: 2026-04-02
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_60
+Event: verified_eligible_in_store_purchase
+Report: outcome-report_1675
+Delivery: delivery_835
+Count: 40.0
+Reported: 2026-04-02
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_60
+Event: verified_eligible_in_store_purchase
+Report: outcome-report_1677
+Delivery: delivery_836
+Count: 84.0
+Reported: 2026-03-21
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_61
+Event: eligible_attributed_first_app_open
+Report: outcome-report_4136
+Delivery: delivery_1968
+Count: 78.0
+Reported: 2026-08-04
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_61
+Event: eligible_attributed_first_app_open
+Report: outcome-report_4138
+Delivery: delivery_1969
+Count: 78.0
+Reported: 2026-08-04
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_61
+Event: eligible_attributed_first_app_open
+Report: outcome-report_4140
+Delivery: delivery_1970
+Count: 114.0
+Reported: 2026-07-21
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_62
+Event: first_submitted_review_of_passing_agent_change
+Report: outcome-report_2833
+Delivery: delivery_1345
+Count: 110.0
+Reported: 2026-09-23
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_62
+Event: first_submitted_review_of_passing_agent_change
+Report: outcome-report_2835
+Delivery: delivery_1346
+Count: 80.0
+Reported: 2026-09-23
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_63
+Event: four_distinct_lines_active_and_ports_complete
+Report: outcome-report_1679
+Delivery: delivery_837
+Count: 88.0
+Reported: 2026-02-21
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_63
+Event: four_distinct_lines_active_and_ports_complete
+Report: outcome-report_1681
+Delivery: delivery_838
+Count: 64.0
+Reported: 2026-02-21
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_63
+Event: four_distinct_lines_active_and_ports_complete
+Report: outcome-report_1682
+Delivery: delivery_837
+Count: 48.0
+Reported: 2026-02-23
+Settlement: None
+Status: confirmed
+Classification: provisional_or_unresolved
+Definition: Signed review replacing the cumulative snapshot. Exclusions include duplicate line event, incomplete port, or fewer than four distinct active lines.
+
+Case: case_63
+Event: four_distinct_lines_active_and_ports_complete
+Report: outcome-report_1684
+Delivery: delivery_839
+Count: 108.0
+Reported: 2026-02-21
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_64
+Event: verified_first_sandbox_campaign_published
+Report: outcome-report_4142
+Delivery: delivery_1971
+Count: 36.0
+Reported: 2025-11-21
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_64
+Event: verified_first_sandbox_campaign_published
+Report: outcome-report_4144
+Delivery: delivery_1972
+Count: 36.0
+Reported: 2025-11-21
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_64
+Event: verified_first_sandbox_campaign_published
+Report: outcome-report_4146
+Delivery: delivery_1973
+Count: 60.0
+Reported: 2025-11-07
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_65
+Event: first_confirmed_two_channel_cross_post
+Report: outcome-report_1686
+Delivery: delivery_840
+Count: 69.0
+Reported: 2026-04-01
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_65
+Event: first_confirmed_two_channel_cross_post
+Report: outcome-report_1688
+Delivery: delivery_841
+Count: 51.0
+Reported: 2026-04-01
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_65
+Event: first_confirmed_two_channel_cross_post
+Report: outcome-report_1691
+Delivery: delivery_842
+Count: 84.0
+Reported: 2026-04-01
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_67
+Event: retained_eligible_coastal_collection_order
+Report: outcome-report_1693
+Delivery: delivery_843
+Count: 160.0
+Reported: 2026-06-08
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_67
+Event: retained_eligible_coastal_collection_order
+Report: outcome-report_1695
+Delivery: delivery_844
+Count: 112.0
+Reported: 2026-06-08
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_67
+Event: retained_eligible_coastal_collection_order
+Report: outcome-report_1696
+Delivery: delivery_843
+Count: 80.0
+Reported: 2026-06-10
+Settlement: None
+Status: confirmed
+Classification: provisional_or_unresolved
+Definition: Signed review replacing the cumulative snapshot. Exclusions include item returned, unfulfilled, or order tied to a different SKU.
+
+Case: case_67
+Event: retained_eligible_coastal_collection_order
+Report: outcome-report_1698
+Delivery: delivery_845
+Count: 200.0
+Reported: 2026-06-08
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_68
+Event: retained_eligible_air_monarch_iv_order
+Report: outcome-report_4148
+Delivery: delivery_1974
+Count: 195.0
+Reported: 2026-09-24
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_68
+Event: retained_eligible_air_monarch_iv_order
+Report: outcome-report_4150
+Delivery: delivery_1975
+Count: 143.0
+Reported: 2026-09-24
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_68
+Event: retained_eligible_air_monarch_iv_order
+Report: outcome-report_4152
+Delivery: delivery_1976
+Count: 325.0
+Reported: 2026-08-27
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_70
+Event: retained_eligible_air_monarch_iv_order
+Report: outcome-report_1701
+Delivery: delivery_847
+Count: 10.0
+Reported: 2026-09-20
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_70
+Event: retained_eligible_air_monarch_iv_order
+Report: outcome-report_1702
+Delivery: delivery_846
+Count: None
+Reported: 2026-09-20
+Settlement: 2026-09-22
+Status: confirmed
+Classification: provisional_or_unresolved
+Definition: Qualification review still open for this cohort.
+
+Case: case_71
+Event: retained_eligible_soundgear_clips_order
+Report: outcome-report_4157
+Delivery: delivery_1978
+Count: 108.0
+Reported: 2026-07-08
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_71
+Event: retained_eligible_soundgear_clips_order
+Report: outcome-report_4159
+Delivery: delivery_1979
+Count: 108.0
+Reported: 2026-07-08
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_71
+Event: retained_eligible_soundgear_clips_order
+Report: outcome-report_4161
+Delivery: delivery_1980
+Count: 162.0
+Reported: 2026-06-24
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_72
+Event: first_paid_delivered_eligible_app_order
+Report: outcome-report_4163
+Delivery: delivery_1981
+Count: 147.0
+Reported: 2026-11-15
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_72
+Event: first_paid_delivered_eligible_app_order
+Report: outcome-report_4165
+Delivery: delivery_1982
+Count: 119.0
+Reported: 2026-11-15
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_72
+Event: first_paid_delivered_eligible_app_order
+Report: outcome-report_4167
+Delivery: delivery_1983
+Count: 217.0
+Reported: 2026-10-18
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_73
+Event: first_submitted_review_of_passing_agent_change
+Report: outcome-report_4172
+Delivery: delivery_1985
+Count: 76.0
+Reported: 2026-10-03
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_73
+Event: first_submitted_review_of_passing_agent_change
+Report: outcome-report_4174
+Delivery: delivery_1986
+Count: 60.0
+Reported: 2026-10-03
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_73
+Event: first_submitted_review_of_passing_agent_change
+Report: outcome-report_4176
+Delivery: delivery_1987
+Count: 116.0
+Reported: 2026-09-05
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_74
+Event: retained_order_with_featured_creme_bar
+Report: outcome-report_1706
+Delivery: delivery_849
+Count: 13.0
+Reported: 2026-04-29
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_74
+Event: retained_order_with_featured_creme_bar
+Report: outcome-report_1707
+Delivery: delivery_848
+Count: None
+Reported: 2026-05-02
+Settlement: 2026-05-04
+Status: confirmed
+Classification: provisional_or_unresolved
+Definition: Qualification review still open for this cohort.
+
+Case: case_75
+Event: attended_qualified_token_spend_demo
+Report: outcome-report_4180
+Delivery: delivery_1989
+Count: 40.0
+Reported: 2025-07-22
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_75
+Event: attended_qualified_token_spend_demo
+Report: outcome-report_4182
+Delivery: delivery_1990
+Count: 40.0
+Reported: 2025-07-22
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_75
+Event: attended_qualified_token_spend_demo
+Report: outcome-report_4184
+Delivery: delivery_1991
+Count: 70.0
+Reported: 2025-07-08
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_76
+Event: confirmed_eligible_gift_claim
+Report: outcome-report_1710
+Delivery: delivery_850
+Count: 288.0
+Reported: 2026-12-03
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_76
+Event: confirmed_eligible_gift_claim
+Report: outcome-report_1712
+Delivery: delivery_851
+Count: 192.0
+Reported: 2026-12-03
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_76
+Event: confirmed_eligible_gift_claim
+Report: outcome-report_1715
+Delivery: delivery_852
+Count: 368.0
+Reported: 2026-12-03
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_77
+Event: unique_confirmed_ai_factory_guide_download
+Report: outcome-report_1224
+Delivery: delivery_584
+Count: 78.0
+Reported: 2026-04-02
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_77
+Event: unique_confirmed_ai_factory_guide_download
+Report: outcome-report_1226
+Delivery: delivery_585
+Count: 162.0
+Reported: 2026-04-02
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_77
+Event: unique_confirmed_ai_factory_guide_download
+Report: outcome-report_1228
+Delivery: delivery_586
+Count: 192.0
+Reported: 2026-04-02
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Case: case_78
+Event: retained_eligible_air_monarch_iv_order
+Report: outcome-report_4186
+Delivery: delivery_1992
+Count: 112.0
+Reported: 2026-08-03
+Settlement: None
+Status: confirmed
+Classification: definition_missing
+Definition: None
+
+Additional flagged records are in the JSON file.
+
+OUTPUT FILES
+results\primary_measurement_quality.json
+results\primary_measurement_quality.txt
+
+STEP 29 AUDIT COMPLETE

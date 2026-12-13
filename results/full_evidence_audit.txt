@@ -1,0 +1,24 @@
+======================================================================
+STEP 27 - FULL DATASET EVIDENCE QUALITY AUDIT
+======================================================================
+Total cases audited: 500
+
+PRIMARY SUCCESS EVENT STATUS
+confirmed: 500
+
+SECONDARY PROTECTED METRIC LIMIT STATUS
+all_confirmed_reports_meet_limit: 434
+at_least_one_report_exceeds_limit: 66
+
+SECONDARY REPORT COVERAGE
+confirmed: 500
+pending: 12
+
+VALIDATION ERRORS
+None
+
+OUTPUT FILES
+results\full_evidence_audit.json
+results\full_evidence_audit.txt
+
+STEP 27 AUDIT COMPLETE

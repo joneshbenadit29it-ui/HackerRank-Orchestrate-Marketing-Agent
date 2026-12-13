@@ -1,0 +1,35 @@
+===========================================================================
+STEP 32 - PRIMARY MEASUREMENT SELECTION AUDIT
+===========================================================================
+Cases audited: 500
+Selected primary reports: 1542
+
+SELECTED REPORT STATUS COUNTS
+confirmed: 1503
+manual_review: 7
+pending: 32
+superseded: 115
+
+SELECTION REASON COUNTS
+authoritative_final_or_signed: 116
+definition_needs_manual_review: 7
+ordinary_definition_missing: 1387
+selected_report_has_future_settlement: 32
+superseded_by_higher_priority_or_later_report: 115
+
+Confirmed reports with missing count: 0
+Duplicate selected deliveries: 0
+Cases needing review: 34
+
+CASE AUDIT STATUS TOTALS
+confirmed: 1503
+manual_review: 7
+pending: 32
+provisional: 0
+superseded: 115
+unavailable: 0
+
+JSON report: C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\results\primary_selection_audit.json
+Text report: C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\results\primary_selection_audit.txt
+
+STEP 32 AUDIT COMPLETE.

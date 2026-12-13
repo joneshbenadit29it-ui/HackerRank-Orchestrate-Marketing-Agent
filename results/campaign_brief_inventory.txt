@@ -1,0 +1,36 @@
+﻿
+FullName                                                                                                                                    Length Extension
+--------                                                                                                                                    ------ ---------
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\amazon.md              656 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\amul.md                657 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\apple.md               722 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\att.md                1102 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\barnes-and-noble.md    829 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\bose.md                726 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\cadbury.md            1076 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\chagee.md              696 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\cursor.md              718 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\dailyobjects.md        702 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\draftkings.md          688 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\fanout.md              722 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\flipkart.md            674 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\github.md              773 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\hersheys.md            713 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\ikea.md                665 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\jbl.md                 641 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\linkedin.md            699 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\lovable.md             679 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\nike.md                672 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\nvidia.md              707 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\postman.md            1028 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\puma.md                701 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\ramp.md                752 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\red-bull.md            657 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\renault.md             680 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\samsung.md             768 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\starbucks.md          1101 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\stripe.md              711 .md      
+C:\Users\joseph selvan .s\OneDrive\Documents\Desktop\HackerRank_Orchestrate_2026\challenge_repo\dataset\campaign_briefs\target.md              925 .md      
+
+
+
